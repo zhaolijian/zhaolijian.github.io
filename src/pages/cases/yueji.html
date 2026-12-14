@@ -2,17 +2,16 @@
   <div class="wrap">
     <div class="kicker">
       <span>案例 02 · 独立 0→1</span>
-      <span>2025.08 – 2026 上半年</span>
       <span>产品 &amp; 全栈</span>
       <span>阅记</span>
     </div>
     <h1>阅记：把纸质书笔记变成可复习的知识结构</h1>
-    <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，OCR 识别后按章节定位并做结构化整理，自动生成思维导图，再导出到常用笔记软件。它完成上线与小范围内测，最后被主动停掉；留下的是对「用户为什么不用」的判断依据。</p>
+    <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，OCR 识别后按章节定位并做结构化整理，自动生成思维导图，并支持导出 PDF / Word。它上架微信小程序并完成小范围内测，最后被主动停掉；留下的是对「用户为什么不用」的判断依据。</p>
     <dl class="case-meta">
       <div><dt>我的角色</dt><dd>独立完成：竞品调研、PRD、原型、前后端实现、测试与上线</dd></div>
       <div><dt>形态</dt><dd>微信小程序（uni-app 跨端）+ Go 后端</dd></div>
       <div><dt>关键能力</dt><dd>OCR、章节定位、金字塔结构化、思维导图生成、导出</dd></div>
-      <div><dt>状态</dt><dd>上线内测后主动停止（价值假设失效）</dd></div>
+      <div><dt>状态</dt><dd>上架微信小程序、小范围内测后主动停止（价值假设失效）</dd></div>
     </dl>
   </div>
 </section>
@@ -42,7 +41,7 @@
       <h2>MVP 的取舍：只做四个核心功能</h2>
       <p>原始需求列表有 30 多条，我把它收敛到 4 个核心功能，其余全部列为「后续」：</p>
       <div class="flow-chain">
-        <div class="flow-step"><span class="idx">01</span><b>书籍与笔记管理</b><span>按书分类；支持手动输入、ISBN、扫条形码导入书籍</span></div>
+        <div class="flow-step"><span class="idx">01</span><b>书籍与笔记管理</b><span>按书分类；支持手动输入与 ISBN 导入书籍（扫码识别仍在规划）</span></div>
         <div class="flow-step"><span class="idx">02</span><b>拍照识别与整理</b><span>识别划线句与框选句，按章节顺序定位并结构化</span></div>
         <div class="flow-step"><span class="idx">03</span><b>阅读与编辑</b><span>阅读 / 编辑双模式，支持一键格式化与导出</span></div>
         <div class="flow-step"><span class="idx">04</span><b>思维导图</b><span>基于整理后的笔记生成章节思维导图</span></div>
@@ -58,7 +57,7 @@
       <p>我用三重信息做章节定位：书籍目录（章节标题）、拍照页边角的当前章信息、以及页码。三者结合，才能把一句划线句放回正确的章节与顺序里，而不是简单按拍照顺序堆叠。</p>
 
       <h3>3. 怎么让笔记进入用户已有的工具</h3>
-      <p>产品不试图成为用户的「唯一笔记软件」。MVP 支持导出 PDF / 文本 / Markdown，并规划了导入到印象笔记、飞书、Notion 等产品的路径——降低用户的迁移成本，才有机会被真正用起来。</p>
+      <p>产品不试图成为用户的「唯一笔记软件」。MVP 支持导出 PDF / Word；导入到印象笔记、飞书、Notion 等产品仍是规划中的路径——降低用户的迁移成本，才有机会被真正用起来。</p>
 
       <figure class="figure">
         <img src="/assets/img/yueji-book-detail.webp" alt="阅记小程序书籍详情页：书籍信息、思维导图生成入口、笔记列表与阅读模式切换" width="1170" height="1992" style="max-width:300px" loading="lazy">
@@ -66,7 +65,7 @@
       </figure>
 
       <h2>实现：一个人把前后端都写完</h2>
-      <p>为了验证效率，我选择自己实现全部链路：前端用 uni-app + Vue 3 + TypeScript，一套代码覆盖微信小程序与 H5；后端用 Go + Gin + GORM + MySQL，负责书籍、笔记、OCR 与 AI 整理；对象存储用云 COS，登录走微信授权与 JWT；OCR 接入微信 OCR 能力，文本合并与思维导图交给大模型处理。</p>
+      <p>为了验证效率，我选择自己实现全部链路：前端用 uni-app + Vue 3 + TypeScript，一套代码覆盖微信小程序与 H5；后端用 Go + Gin + GORM + MySQL，负责书籍、笔记、OCR 与 AI 整理；对象存储用腾讯云 COS，登录走微信授权与 JWT；OCR 主用通义千问 VL（另有智谱 GLM 适配器做备用），文本合并与思维导图交给大模型处理。</p>
       <p>工程上刻意做了几件事：用 MVVM + Pinia 管理状态、用 TDD 倒逼接口实现、把「简单需求 → PRD → 一页架构 → MVP 看板 → 分任务实现 → 真机验证」固化成流程。这段经历让我确认：<strong>一个人也能把产品做到上线，但「能上线」和「值得继续做」是两件完全不同的事。</strong></p>
 
       <h2>结局：上线内测后，我选择了止损</h2>
