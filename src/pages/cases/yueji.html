@@ -6,12 +6,12 @@
       <span>阅记</span>
     </div>
     <h1>阅记：把纸质书笔记变成可复习的知识结构</h1>
-    <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，OCR 识别后按章节定位并做结构化整理，自动生成思维导图，并支持导出 PDF / Word。它上架微信小程序并完成小范围内测，最后被主动停掉；留下的是对「用户为什么不用」的判断依据。</p>
+    <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，OCR 识别后按章节定位并做结构化整理，自动生成思维导图，并支持导出 PDF / Word。它上架微信小程序并完成小范围内测，最后被主动停掉；留下的是对「为什么不该继续」的判断依据。</p>
     <dl class="case-meta">
       <div><dt>我的角色</dt><dd>独立完成：竞品调研、PRD、原型、前后端实现、测试与上线</dd></div>
       <div><dt>形态</dt><dd>微信小程序（uni-app 跨端）+ Go 后端</dd></div>
       <div><dt>关键能力</dt><dd>OCR、章节定位、金字塔结构化、思维导图生成、导出</dd></div>
-      <div><dt>状态</dt><dd>上架微信小程序、小范围内测后主动停止（价值假设失效）</dd></div>
+      <div><dt>状态</dt><dd>上架微信小程序、小范围内测后主动停止（不再维护）</dd></div>
     </dl>
   </div>
 </section>
@@ -19,6 +19,16 @@
 <div class="case-body">
   <div class="wrap">
     <div class="prose">
+
+      <div class="callout tldr">
+        <span class="label">30 秒速览</span>
+        <ul>
+          <li><strong>做什么</strong>：把纸质书划线句变成可复习的知识结构——拍照 / 框选 → OCR → 章节结构化 → 思维导图 → 导出。</li>
+          <li><strong>我的角色</strong>：竞品调研、PRD、原型、前后端实现、测试与上线。</li>
+          <li><strong>关键判断</strong>：调研 40+ 款产品，把 30 多条需求收敛为 4 个核心功能；不做通用笔记工具，只做「纸质书 → 结构」。</li>
+          <li><strong>做到哪一步</strong>：上架微信小程序并完成小范围内测；用户侧没有留下足够强的迁移 / 复用证据，竞争侧平台能力正在抹平差异，主动停止；没有正式用户访谈，导入与扫码未实现。</li>
+        </ul>
+      </div>
 
       <h2>问题：纸质书的笔记，记得下但用不起来</h2>
       <p>读纸质书的人常有两种笔记：划线（捕捉重点）和摘抄（二次加工）。但这两步之后往往没有第三步——笔记散落在纸上或相册里，没有结构、不能检索、复习时也找不到上下文。对学习者来说，真正缺的不是「记录工具」，而是<strong>把划线句变成可复习的知识结构</strong>的那一步。</p>
@@ -60,20 +70,19 @@
       <p>产品不试图成为用户的「唯一笔记软件」。MVP 支持导出 PDF / Word；导入到印象笔记、飞书、Notion 等产品仍是规划中的路径——降低用户的迁移成本，才有机会被真正用起来。</p>
 
       <figure class="figure">
-        <img src="/assets/img/yueji-book-detail.webp" alt="阅记小程序书籍详情页：书籍信息、思维导图生成入口、笔记列表与阅读模式切换" width="1170" height="1992" style="max-width:300px" loading="lazy">
-        <figcaption>阅记小程序「书籍详情」界面：按书聚合笔记，可一键生成整本书的思维导图。</figcaption>
+        <img src="/assets/img/yueji-book-detail.webp" alt="阅记小程序书籍详情页（演示数据）：思维导图入口与笔记列表" width="1170" height="1492" style="max-width:300px" loading="lazy">
+        <figcaption>阅记小程序「书籍详情」界面（演示数据）：按书聚合笔记，可生成整本书的思维导图。</figcaption>
       </figure>
 
-      <h2>实现：一个人把前后端都写完</h2>
-      <p>为了验证效率，我选择自己实现全部链路：前端用 uni-app + Vue 3 + TypeScript，一套代码覆盖微信小程序与 H5；后端用 Go + Gin + GORM + MySQL，负责书籍、笔记、OCR 与 AI 整理；对象存储用腾讯云 COS，登录走微信授权与 JWT；OCR 主用通义千问 VL（另有智谱 GLM 适配器做备用），文本合并与思维导图交给大模型处理。</p>
+      <h2>实现：独立走通前后端</h2>
+      <p>为了用最小协作成本把想法跑通，我选择自己实现全部链路：前端用 uni-app + Vue 3 + TypeScript，一套代码覆盖微信小程序与 H5；后端用 Go + Gin + GORM + MySQL，负责书籍、笔记、OCR 与 AI 整理；对象存储用腾讯云 COS，登录走微信授权与 JWT；OCR 主用通义千问 VL（另有智谱 GLM 适配器做备用），文本合并与思维导图交给大模型处理。</p>
       <p>工程上刻意做了几件事：用 MVVM + Pinia 管理状态、用 TDD 倒逼接口实现、把「简单需求 → PRD → 一页架构 → MVP 看板 → 分任务实现 → 真机验证」固化成流程。这段经历让我确认：<strong>一个人也能把产品做到上线，但「能上线」和「值得继续做」是两件完全不同的事。</strong></p>
 
-      <h2>结局：上线内测后，我选择了止损</h2>
-      <p>MVP 上线并完成小范围验证后，我复盘时发现价值假设正在失效：</p>
+      <h2>为什么停：用户侧信号不足，平台能力在抹平差异</h2>
+      <p>MVP 上线并完成小范围验证后，我把复盘分成两部分：</p>
       <ul>
-        <li>Notion 已经能做 OCR 识别、智能整理与 AI 辅助，且整理效果更好；</li>
-        <li>Manus 这类 Agent 产品可以把「识别 → 整理 → 导图」串起来；</li>
-        <li>笔记类产品要加 OCR 与思维导图并不难，AI 教练只需接入 LLM——<strong>我的差异化会被平台能力快速抹平</strong>。</li>
+        <li><strong>用户侧</strong>：小范围内测没有留下足以证明「会持续迁移、复用」的证据；这轮也没有做正式用户访谈，用户侧证据是有限的——这是研究方法上的缺口。</li>
+        <li><strong>竞争侧</strong>：Notion 已经能做 OCR 识别、智能整理与 AI 辅助，且整理效果更好；Manus 这类 Agent 产品可以把「识别 → 整理 → 导图」串起来；笔记类产品要加 OCR 与思维导图并不难，AI 教练只需接入 LLM——<strong>我的差异化会被平台能力快速抹平</strong>。</li>
       </ul>
       <p>这意味着：即使我把体验做得更好，用户也没有理由从已有工具迁移过来。继续投入只会变成「坚持」，而不是「验证」。所以我停掉了这个项目，把精力转向差异更明确、且与自身经历更匹配的方向——AI 搜索时代的品牌可见性（GEO）。</p>
 
@@ -91,7 +100,7 @@
 
       <h2>相关链接</h2>
       <ul>
-        <li>公开仓库：<a href="https://github.com/zhaolijian/chinese-rose-showcase" target="_blank" rel="noopener">chinese-rose-showcase</a>（产品文档、架构说明与关键实现节选）</li>
+        <li>公开档案：<a href="https://github.com/zhaolijian/chinese-rose-showcase" target="_blank" rel="noopener">chinese-rose-showcase</a>（产品文档、架构说明与关键实现节选；不含生产源码）</li>
         <li>另一个项目：<a href="/cases/geo.html">源引 GEO · 让品牌在 AI 答案里「可被引用」</a> · <a href="https://github.com/zhaolijian/geo-showcase" target="_blank" rel="noopener">geo-showcase</a></li>
       </ul>
 

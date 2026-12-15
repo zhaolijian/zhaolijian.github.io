@@ -40,7 +40,7 @@ PAGES = [
         out="index.html",
         nav="home",
         title=f"{SITE_NAME}｜源引 GEO 与阅记",
-        desc="两个独立完成的 AI 产品案例：源引 GEO（诊断 → 策略 → 执行 → 回测闭环，Web + App 模拟器）与阅记（纸质书笔记助手，上架微信小程序后主动止损）。",
+        desc="两个独立完成、走到上线的 AI 产品案例：源引 GEO（诊断 → 策略 → 执行 → 回测闭环，Web + App 模拟器）与阅记（纸质书笔记助手，上架微信小程序后主动止损）；写清判断、证据与边界。",
     ),
     dict(
         out="cases/geo.html",
