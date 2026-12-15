@@ -75,7 +75,6 @@ def nav_html(active: str) -> str:
     for key, href, label in NAV:
         current = ' aria-current="page"' if key == active else ""
         items.append(f'      <a href="{href}"{current}>{label}</a>')
-    items.append('      <a class="nav-cta" href="https://github.com/zhaolijian" target="_blank" rel="noopener">GitHub</a>')
     return "\n".join(items)
 
 
