@@ -2,7 +2,7 @@
   <div class="wrap">
     <p class="eyebrow">AI 产品经理 · 0→1 产品设计与实现</p>
     <h1>把 AI 能力，做成<em>可验证的产品</em>。</h1>
-    <p class="lede">源引 GEO 与阅记，是我独立完成的两个 AI 产品：从产品定义、PRD、原型，到前后端实现、上线与验证，都由我完成。两个都做到了上线，也都在验证后停止推进；这里写清我如何定义、如何实现、为什么停，以及边界在哪。</p>
+    <p class="lede">源引 GEO 与阅记，完成从产品调研、产品定义、PRD、原型，到前后端实现、上线与验证、推广。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#geo">看 GEO 案例</a>
       <a class="btn btn-ghost" href="#yueji">看阅记案例</a>
@@ -11,7 +11,7 @@
       <span>2 个 0→1 项目</span><span class="dot"></span>
       <span>B 端 + C 端</span><span class="dot"></span>
       <span>产品 + 全栈</span><span class="dot"></span>
-      <span>均已上线 · 均已停止推进</span>
+      <span>均已上线 · 均已停止推进（阅记现在已经从微信小程序下架）</span>
     </div>
   </div>
 </section>
@@ -46,8 +46,8 @@
           <p class="diagram-title">产品主链路 · 四段闭环</p>
           <div class="flow-chain">
             <div class="flow-step"><span class="idx">01 诊断</span><b>为什么没被提到</b><span>信源 / 关联 / 信任 / 采纳四层归因，输出 ≤5 张行动卡</span></div>
-            <div class="flow-step"><span class="idx">02 策略</span><b>缺什么补什么</b><span>官网信息、资质与背书，以及从买家问法出发的内容选题</span></div>
-            <div class="flow-step"><span class="idx">03 执行</span><b>可被摘录的成稿</b><span>预检 → 共享准备 → 规划 → 生成 → 质量复查 → 配图 → 保存</span></div>
+            <div class="flow-step"><span class="idx">02 策略</span><b>缺什么补什么</b><span>官网信息、资质与背书，以及从买家问法出发的内容选题等</span></div>
+            <div class="flow-step"><span class="idx">03 执行</span><b>可被摘录的成稿</b><span>预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 保存</span></div>
             <div class="flow-step"><span class="idx">04 回测</span><b>改完有没有用</b><span>Web + App 模拟器，三平台、三类问法，留存回答与引用证据</span></div>
           </div>
         </div>
@@ -55,9 +55,9 @@
         <h3 class="project-subhead">关键设计</h3>
         <ul class="project-points">
           <li><strong>不造黑盒总分</strong>：诊断输出四层客观结论 + 最多 5 张按优先级排序的行动卡；未测不画成 0 分，关联与信任以明细和行动卡呈现。</li>
-          <li><strong>把 Agent 当受控工作流</strong>：预检 → 共享准备 → 规划 → 生成 → 质量复查 → 配图 → 人工编辑 → 草稿箱同步；有模型与时间预算，取消 / 超时不落稿。</li>
+          <li><strong>把 Agent 当受控工作流</strong>：预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 人工编辑 → 草稿箱同步；有模型与时间预算，取消 / 超时不落稿。</li>
           <li><strong>回测用真实入口</strong>：Web + App 双端模拟器，三平台、三类问法、每题新会话；品牌可见率 / 推荐率 / 自有信源引用率，两端分开统计、不混池。</li>
-          <li><strong>验证做到哪一步</strong>：30 篇篇幅复测结构合规 30/30、首段直答 30/30，但三档字数仍偏长；8 类 × 3 次的严格业务验收未全部跑完，也没有形成可公开的改前 / 改后对照。</li>
+          <li><strong>验证做到哪一步</strong>：30 篇篇幅复测结构合规 30/30、首段直答 30/30，但三档字数仍偏长。</li>
         </ul>
 
       </div>
@@ -68,17 +68,13 @@
           <figcaption>文章工作台：选题、成稿、编辑与多平台草稿箱同步在同一页完成；同步只到草稿箱，是否发布由用户决定。（已裁去个人账号信息；画面保留产品品牌名）</figcaption>
         </figure>
         <blockquote class="quote project-quote">
-          「体检卖不动，处方卖得动。同一份实测数据，换个交付形态，客户的动作完全不同。」
+          「由于AI生成具有随机性，且需要有较长周期才能看到GEO优化效果，仅通过本GEO SaaS服务以及个人的小范围推广，较难取得用户信任，用户付费意愿较低，需要市场营销人员进行拓展，但缺少现金流，于是理性终止。」
           <cite>项目复盘</cite>
         </blockquote>
       </aside>
     </div>
 
     <div class="project-footer">
-      <div class="callout boundary">
-        <span class="label">边界与未完成</span>
-        <p>品牌自有信源引用率的数据层已算，但 C 端尚未展示；样本量 n 的界面展示也未完成——这两项属于应做而未完成。关联深度审计、博查 / 全网信源清单未接入；信任层的工商 / 司法模块受授权与环境门控，生产未配置时不展示。App 端三平台均已在 Android 模拟器跑通，通义千问参考来源列表暂无稳定取数路径。商业上项目已阶段性中止，站点保留。</p>
-      </div>
       <div class="project-actions">
         <a class="btn btn-primary" href="/cases/geo.html">阅读完整案例 →</a>
         <a class="btn btn-ghost" href="https://github.com/zhaolijian/geo-showcase" target="_blank" rel="noopener">GitHub 档案</a>
@@ -95,7 +91,7 @@
       <div class="project-intro">
         <p class="eyebrow">C 端 · 多模态 · 独立 0→1</p>
         <h2>阅记：把纸质书笔记变成可复习的知识结构</h2>
-        <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，OCR 识别后按章节定位并做结构化整理，自动生成思维导图，支持导出 PDF / Word。上架微信小程序并完成小范围内测后，主动停止推进。</p>
+        <p class="lede">一个纸质书笔记整理助手：拍照或框选书里的划线句，以及手写笔记，进行 OCR 识别后按章节定位并做结构化整理，自动生成思维导图，支持 PDF / Word 格式导出，并支持 RAG 检索以及 ChatBot 追问。上架微信小程序并完成小范围内测后，主动停止推进。</p>
         <div class="project-status">
           <span class="status">已上架微信小程序 · 小范围内测后主动停止</span>
           <span class="tag">独立 0→1</span>
@@ -106,9 +102,9 @@
     </div>
 
     <dl class="case-meta project-meta">
-      <div><dt>我的角色</dt><dd>独立完成：竞品调研、PRD、原型、前后端实现、测试与上线</dd></div>
+      <div><dt>我的角色</dt><dd>竞品调研、PRD、原型、前后端实现、测试与上线、小范围推广</dd></div>
       <div><dt>产品形态</dt><dd>微信小程序（uni-app）+ Go 后端</dd></div>
-      <div><dt>关键能力</dt><dd>OCR · 章节定位 · 金字塔结构化 · 思维导图 · 导出</dd></div>
+      <div><dt>关键能力</dt><dd>OCR · 章节定位 · 金字塔结构化 · 思维导图 · 导出 · RAG · ChatBot</dd></div>
       <div><dt>技术栈</dt><dd>uni-app 3 · Vue 3 · TypeScript · Go + Gin · MySQL</dd></div>
     </dl>
 
@@ -144,7 +140,7 @@
     <div class="project-footer">
       <div class="callout boundary">
         <span class="label">结果与边界</span>
-        <p>完成 MVP，上架微信小程序并完成小范围内测；复盘后判断：小范围内测没有跑出足够强的迁移与复用信号，竞争侧平台能力正在抹平差异化，于是主动停止推进。上架不是验证通过；价值假设不成立时，我选择停止而不是继续加功能。扫码识别与导入印象笔记 / 飞书 / Notion 仍在规划，未实现。</p>
+        <p>完成 MVP，上架微信小程序并完成小范围内测；复盘后判断：小范围内测没有跑出足够强的迁移与复用信号，竞争侧平台能力正在抹平差异化，于是主动停止推进。</p>
       </div>
       <div class="project-actions">
         <a class="btn btn-primary" href="/cases/yueji.html">阅读完整案例 →</a>
@@ -154,42 +150,9 @@
   </div>
 </section>
 
-<section class="section principles" id="approach">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">两个项目，同一套判断</p>
-        <h2>上线之后，敢停；把停因写清楚。</h2>
-      </div>
-    </div>
-    <div class="principle-grid">
-      <div class="principle">
-        <span class="num">01</span>
-        <h3>把「停」当产品动作</h3>
-        <p>两个项目都走到了上线，也都在上线后停止；停不是失败，是把资源还给更值得验证的方向。我把「该不该继续」写成判断条件，而不是投入后的情绪。</p>
-      </div>
-      <div class="principle">
-        <span class="num">02</span>
-        <h3>把 AI 当受控工作流</h3>
-        <p>预算、状态机、人工在环、失败回退：不让模型自由发挥，也不把不确定性藏起来。</p>
-      </div>
-      <div class="principle">
-        <span class="num">03</span>
-        <h3>边界写到明面上</h3>
-        <p>哪些做了、哪些没做、数据口径是什么，都在案例里写清楚；没验证的不写成结果。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section about-brief" id="about">
   <div class="wrap">
     <div class="about-brief-grid">
-      <div>
-        <p class="eyebrow">关于</p>
-        <h2>软件工程本硕，4.5 年 B 端研发与产品经验。</h2>
-        <p>做过企业协作产品与在线教育中台；独立完成源引 GEO 与阅记两个 AI 产品 0→1。关注 AI 应用、Agent 产品与 B 端 AI，擅长把模糊的模型能力拆成可观测、可回测、能止损的链路。目前在找 AI 应用 / Agent 产品 / B 端 AI 的机会，联系方式见简历。</p>
-      </div>
       <div class="about-brief-side">
         <p class="eyebrow">更多</p>
         <ul>
