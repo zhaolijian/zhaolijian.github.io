@@ -5,9 +5,9 @@
     python3 build.py            # 构建到 _site/
     python3 build.py --serve    # 构建后本地预览 http://127.0.0.1:8777
 
-站点只保留两个项目案例：源引 GEO 与阅记。
+站点只保留一个项目案例：源引 GEO。
 - src/base.html        页面骨架（head / header / footer）
-- src/pages/           首页与两篇案例页（静态 HTML 片段）
+- src/pages/           首页与案例页（静态 HTML 片段）
 - assets/              样式、脚本、图片
 - 构建产物输出到 _site/，由 GitHub Actions 发布到 GitHub Pages
 """
@@ -32,15 +32,14 @@ YEAR = dt.date.today().year
 
 NAV = [
     ("geo", "/cases/geo.html", "GEO"),
-    ("yueji", "/cases/yueji.html", "阅记"),
 ]
 
 PAGES = [
     dict(
         out="index.html",
         nav="home",
-        title=f"{SITE_NAME}｜源引 GEO 与阅记",
-        desc="两个独立完成、走到上线的 AI 产品案例：源引 GEO（诊断 → 策略 → 执行 → 回测闭环，Web + App 模拟器）与阅记（纸质书笔记助手，上架微信小程序后主动止损）；写清判断、证据与边界。",
+        title=f"{SITE_NAME}｜源引 GEO",
+        desc="源引 GEO：面向中小企业的生成式引擎优化产品。记录从诊断、策略、文章 Agent 到 Web + App 回测的产品设计、关键取舍、评测证据与边界。",
     ),
     dict(
         out="cases/geo.html",
@@ -48,23 +47,21 @@ PAGES = [
         title="源引 GEO：让品牌在 AI 答案里「可被引用」｜AI 产品作品集",
         desc="源引 GEO：面向中小企业的生成式引擎优化产品——诊断 → 策略 → 执行 → 回测四段闭环，四层诊断、文章 Agent 与 Web + App 模拟器实测。",
     ),
-    dict(
-        out="cases/yueji.html",
-        nav="yueji",
-        title="阅记：把纸质书笔记变成可复习的知识结构｜AI 产品作品集",
-        desc="阅记：把纸质书划线句变成可复习知识结构的笔记助手——拍照识别、结构化整理、思维导图与导出。",
-    ),
 ]
+
+# 旧案例地址已下线；保留静态跳转，避免历史链接直接 404。
+REDIRECTS = {
+    "cases/yueji.html": "/cases/geo.html",
+}
 
 NOT_FOUND = """<section class="section closing">
   <div class="wrap">
     <p class="eyebrow">404</p>
     <h1>页面走丢了</h1>
-    <p>这个地址没有对应内容。站点只保留两个项目案例，可以从首页继续浏览。</p>
+    <p>这个地址没有对应内容。站点目前保留源引 GEO 项目案例，可以从首页继续浏览。</p>
     <div class="closing-actions">
       <a class="btn btn-primary" href="/">回到作品集</a>
       <a class="btn btn-ghost" href="/cases/geo.html">源引 GEO</a>
-      <a class="btn btn-ghost" href="/cases/yueji.html">阅记</a>
     </div>
   </div>
 </section>"""
@@ -83,6 +80,26 @@ def fill(tpl: str, mapping: dict) -> str:
         tpl = tpl.replace("{{" + key + "}}", value)
         tpl = tpl.replace("<!--" + key + "-->", value)
     return tpl
+
+
+def write_redirect(out: str, target: str) -> None:
+    """为已下线案例写一个不进入 sitemap 的静态跳转页。"""
+    dest = PUB / out
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    html = (
+        "<!doctype html>\n"
+        '<html lang="zh-CN">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="robots" content="noindex">\n'
+        f'<meta http-equiv="refresh" content="0; url={target}">\n'
+        f'<link rel="canonical" href="{SITE_URL}{target}">\n'
+        f"<title>页面已迁移｜{SITE_NAME}</title>\n"
+        "</head>\n<body>\n"
+        f'<p>该案例已不再展示，正在前往 <a href="{target}">源引 GEO 案例</a>。</p>\n'
+        "</body>\n</html>\n"
+    )
+    dest.write_text(html, encoding="utf-8")
+    print(f"[redirect] {out} → {target}")
 
 
 def build() -> None:
@@ -111,18 +128,22 @@ def build() -> None:
         dest.write_text(html, encoding="utf-8")
         print(f"[ok] {out}")
 
-    # ---- 首页与两篇案例页（静态 HTML）----
+    # ---- 首页与案例页（静态 HTML）----
     for page in PAGES:
         out = page["out"]
         src = PAGES_DIR / out
         body = src.read_text(encoding="utf-8") if src.exists() else ""
         write_page(out, page["nav"], page["title"], page["desc"], body)
 
+    # ---- 旧案例跳转 ----
+    for out, target in REDIRECTS.items():
+        write_redirect(out, target)
+
     # ---- 404 ----
     write_page("404.html", "", f"页面不存在｜{SITE_NAME}", "页面不存在", NOT_FOUND)
 
     # ---- sitemap / robots ----
-    urls = ["", "cases/geo.html", "cases/yueji.html"]
+    urls = ["", "cases/geo.html"]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for out in urls:
         loc = f"{SITE_URL}/" if out == "" else f"{SITE_URL}/{out}"
@@ -133,7 +154,7 @@ def build() -> None:
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
     print(f"\n构建完成 → {PUB}")
-    print(f"页面数：首页 1 + 案例 2 + 404 1")
+    print("页面数：首页 1 + 案例 1 + 404 1（另含旧案例跳转 1）")
 
 
 def serve(port: int = 8777) -> None:
