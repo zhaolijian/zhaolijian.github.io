@@ -22,7 +22,7 @@
       <div class="project-intro">
         <p class="eyebrow">企业服务 · AI Agent · GEO</p>
         <h2>源引 GEO：让品牌在 AI 答案里「可被引用」</h2>
-        <p class="lede">面向中小企业的生成式引擎优化产品。先诊断品牌为什么没被 AI 提到，再给出补齐策略，用受控的文章 Agent 生产可被摘录的内容，最后用 Web + App 模拟器在豆包、DeepSeek、通义千问上回测。</p>
+        <p class="lede">面向中小企业的生成式引擎优化产品，按「诊断 → 策略 → 执行 → 回测」四段闭环运行：先诊断品牌为什么没被 AI 提到，再给出补齐策略；执行段由受控的文章 Agent 完成选题、生成、质量复查与草稿箱同步（发布由用户决定）；最后用 Web + App 模拟器在豆包、DeepSeek、通义千问上回测。</p>
         <div class="project-status">
           <span class="status">已上线免费内测 · 已阶段性中止（站点保留）</span>
           <span class="tag">产品 &amp; 全栈</span>
@@ -46,7 +46,7 @@
           <div class="flow-chain">
             <div class="flow-step"><span class="idx">01 诊断</span><b>为什么没被提到</b><span>信源 / 关联 / 信任 / 采纳四层归因，输出 ≤5 张行动卡</span></div>
             <div class="flow-step"><span class="idx">02 策略</span><b>缺什么补什么</b><span>官网信息、资质与背书，以及从买家问法出发的内容选题等</span></div>
-            <div class="flow-step"><span class="idx">03 执行</span><b>可被摘录的成稿</b><span>预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 保存</span></div>
+            <div class="flow-step"><span class="idx">03 执行</span><b>按策略产出内容</b><span>预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 保存 → 草稿箱同步</span></div>
             <div class="flow-step"><span class="idx">04 回测</span><b>改完有没有用</b><span>Web + App 模拟器，三平台、三类问法，留存回答与引用证据</span></div>
           </div>
         </div>
@@ -54,7 +54,7 @@
         <h3 class="project-subhead">关键设计</h3>
         <ul class="project-points">
           <li><strong>不造黑盒总分</strong>：诊断输出四层客观结论 + 最多 5 张按优先级排序的行动卡；未测不画成 0 分，关联与信任以明细和行动卡呈现。</li>
-          <li><strong>把 Agent 当受控工作流</strong>：预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 人工编辑 → 草稿箱同步；有模型与时间预算，取消 / 超时不落稿。</li>
+          <li><strong>执行段把 Agent 当受控工作流</strong>：预检 → 知识库片段检索 → 规划 → 生成 → 配图 → 质量复查 → 人工编辑 → 草稿箱同步；有模型与时间预算，取消 / 超时不落稿。</li>
           <li><strong>回测用真实入口</strong>：Web + App 双端模拟器，三平台、三类问法、每题新会话；品牌可见率 / 推荐率 / 自有信源引用率，两端分开统计、不混池。</li>
           <li><strong>验证做到哪一步</strong>：文章主链路完成 8 类 × 3 次冻结任务评测（n=24），盲评 + 自动检查 24/24、0 硬失败；逐句复核另指出 5 处非轻微问题（需修订，不触发硬失败），另 4 类未见任务（8 篇）的逐句复核通过 5/8。检索 / 发布与 GEO 引用效果不在本轮评测范围，未把盲评通过写成全部通过。</li>
         </ul>
