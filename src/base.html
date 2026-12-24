@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "AI 产品作品集",
-  "description": "一个独立完成的 AI 产品案例：源引 GEO。",
+  "description": "{{site_description}}",
   "url": "https://zhaolijian.github.io/"
 }
 </script>
@@ -32,7 +32,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/">AI 产品作品集 <small>GEO</small></a>
+    <a class="brand" href="/">AI 产品作品集 <small>{{brand_tag}}</small></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
     <nav class="nav" id="site-nav" aria-label="主导航">
 {{nav}}
@@ -49,12 +49,12 @@
     <div class="cols">
       <div>
         <div class="brand">AI 产品作品集</div>
-        <p>一个独立完成的 AI 产品案例：源引 GEO。<br>写清问题、取舍、证据与边界。</p>
+        <p>{{footer_tagline}}</p>
       </div>
       <div>
         <h3>项目</h3>
         <ul>
-          <li><a href="/cases/geo.html">源引 GEO</a></li>
+{{footer_projects}}
         </ul>
       </div>
       <div>
@@ -66,7 +66,7 @@
       </div>
     </div>
     <div class="bottom">
-      <span>© {{year}} AI 产品作品集 · 源引 GEO 项目案例，转载请注明出处。</span>
+      <span>© {{year}} AI 产品作品集 · {{footer_copyright}}，转载请注明出处。</span>
       <span>静态站点 · GitHub Pages</span>
     </div>
   </div>

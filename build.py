@@ -5,7 +5,7 @@
     python3 build.py            # 构建到 _site/
     python3 build.py --serve    # 构建后本地预览 http://127.0.0.1:8777
 
-站点只保留一个项目案例：源引 GEO。
+站点展示两个独立项目案例：源引 GEO 与 Personal Agent。
 - src/base.html        页面骨架（head / header / footer）
 - src/pages/           首页与案例页（静态 HTML 片段）
 - assets/              样式、脚本、图片
@@ -32,7 +32,16 @@ YEAR = dt.date.today().year
 
 NAV = [
     ("geo", "/cases/geo.html", "GEO"),
+    ("personal-agent", "/cases/personal-agent.html", "Personal Agent"),
 ]
+
+PAGE_DEFAULTS = {
+    "brand_tag": "GEO",
+    "site_description": "一个独立完成的 AI 产品案例：源引 GEO。",
+    "footer_tagline": "一个独立完成的 AI 产品案例：源引 GEO。<br>写清问题、取舍、证据与边界。",
+    "footer_projects": '          <li><a href="/cases/geo.html">源引 GEO</a></li>',
+    "footer_copyright": "源引 GEO 项目案例",
+}
 
 PAGES = [
     dict(
@@ -47,6 +56,17 @@ PAGES = [
         title="源引 GEO：让品牌在 AI 答案里「可被引用」｜AI 产品作品集",
         desc="源引 GEO：面向中小企业的生成式引擎优化产品——诊断 → 策略 → 执行 → 回测四段闭环，四层诊断、文章 Agent 与 Web + App 模拟器实测。",
     ),
+    dict(
+        out="cases/personal-agent.html",
+        nav="personal-agent",
+        title="Personal Agent：把个人助手留在自己的 Mac 上｜AI 产品作品集",
+        desc="Personal Agent：本地优先的个人 Agent——我的关注、微信里的日程与提醒、iPhone 语音通话与记忆、播客共听。记录产品判断、架构、实现与验收证据。",
+        brand_tag="Personal Agent",
+        site_description="两个独立完成的 AI 产品案例：源引 GEO 与 Personal Agent。",
+        footer_tagline="两个独立完成的 AI 产品案例：源引 GEO、Personal Agent。<br>写清问题、取舍、证据与边界。",
+        footer_projects='          <li><a href="/cases/geo.html">源引 GEO</a></li>\n          <li><a href="/cases/personal-agent.html">Personal Agent</a></li>',
+        footer_copyright="Personal Agent 项目案例",
+    ),
 ]
 
 # 旧案例地址已下线；保留静态跳转，避免历史链接直接 404。
@@ -58,10 +78,11 @@ NOT_FOUND = """<section class="section closing">
   <div class="wrap">
     <p class="eyebrow">404</p>
     <h1>页面走丢了</h1>
-    <p>这个地址没有对应内容。站点目前保留源引 GEO 项目案例，可以从首页继续浏览。</p>
+    <p>这个地址没有对应内容。站点目前收录源引 GEO 与 Personal Agent 两个项目案例，可以从首页继续浏览。</p>
     <div class="closing-actions">
       <a class="btn btn-primary" href="/">回到作品集</a>
       <a class="btn btn-ghost" href="/cases/geo.html">源引 GEO</a>
+      <a class="btn btn-ghost" href="/cases/personal-agent.html">Personal Agent</a>
     </div>
   </div>
 </section>"""
@@ -112,10 +133,12 @@ def build() -> None:
 
     base = (SRC / "base.html").read_text(encoding="utf-8")
 
-    def write_page(out: str, nav: str, title: str, desc: str, body: str) -> None:
+    def write_page(out: str, nav: str, title: str, desc: str, body: str, **options) -> None:
         dest = PUB / out
         dest.parent.mkdir(parents=True, exist_ok=True)
         canonical = f"{SITE_URL}/" if out == "index.html" else f"{SITE_URL}/{out}"
+        meta = dict(PAGE_DEFAULTS)
+        meta.update(options)
         html = fill(base, dict(
             title=title,
             og_title=title,
@@ -124,6 +147,7 @@ def build() -> None:
             nav=nav_html(nav),
             content=body,
             year=str(YEAR),
+            **meta,
         ))
         dest.write_text(html, encoding="utf-8")
         print(f"[ok] {out}")
@@ -133,7 +157,8 @@ def build() -> None:
         out = page["out"]
         src = PAGES_DIR / out
         body = src.read_text(encoding="utf-8") if src.exists() else ""
-        write_page(out, page["nav"], page["title"], page["desc"], body)
+        page_meta = {key: page[key] for key in PAGE_DEFAULTS if key in page}
+        write_page(out, page["nav"], page["title"], page["desc"], body, **page_meta)
 
     # ---- 旧案例跳转 ----
     for out, target in REDIRECTS.items():
@@ -143,7 +168,7 @@ def build() -> None:
     write_page("404.html", "", f"页面不存在｜{SITE_NAME}", "页面不存在", NOT_FOUND)
 
     # ---- sitemap / robots ----
-    urls = ["", "cases/geo.html"]
+    urls = ["", "cases/geo.html", "cases/personal-agent.html"]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for out in urls:
         loc = f"{SITE_URL}/" if out == "" else f"{SITE_URL}/{out}"
@@ -154,7 +179,7 @@ def build() -> None:
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
     print(f"\n构建完成 → {PUB}")
-    print("页面数：首页 1 + 案例 1 + 404 1（另含旧案例跳转 1）")
+    print("页面数：首页 1 + 案例 2 + 404 1（另含旧案例跳转 1）")
 
 
 def serve(port: int = 8777) -> None:
