@@ -37,25 +37,26 @@ NAV = [
 ]
 
 PAGE_DEFAULTS = {
-    "brand_tag": "GEO",
-    "site_description": "一个独立完成的 AI 产品案例：源引 GEO。",
-    "footer_tagline": "一个独立完成的 AI 产品案例：源引 GEO。<br>写清问题、取舍、证据与边界。",
-    "footer_projects": '          <li><a href="/cases/geo.html">源引 GEO</a></li>',
-    "footer_copyright": "源引 GEO 项目案例",
+    "brand_tag": "两个案例",
+    "site_description": "两个独立完成的 AI 产品案例：源引 GEO 与 Personal Agent。",
+    "footer_tagline": "两个独立完成的 AI 产品案例：源引 GEO、Personal Agent。<br>写清问题、取舍、证据与边界。",
+    "footer_projects": '          <li><a href="/cases/geo.html">源引 GEO</a></li>\n          <li><a href="/cases/personal-agent.html">Personal Agent</a></li>',
+    "footer_copyright": "源引 GEO 与 Personal Agent",
 }
 
 PAGES = [
     dict(
         out="index.html",
         nav="home",
-        title=f"{SITE_NAME}｜源引 GEO",
-        desc="源引 GEO：面向中小企业的生成式引擎优化产品。记录从诊断、策略、文章 Agent 到 Web + App 回测的产品设计、关键取舍、评测证据与边界。",
+        title=f"{SITE_NAME}｜源引 GEO 与 Personal Agent",
+        desc="两个独立完成的 AI 产品案例：源引 GEO 用诊断、策略、文章 Agent 与双端回测，帮中小企业让品牌被 AI 引用；Personal Agent 以语音、本地记忆与可插拔能力，探索个人助手的下一个入口。",
     ),
     dict(
         out="cases/geo.html",
         nav="geo",
         title="源引 GEO：让品牌在 AI 答案里「可被引用」｜AI 产品作品集",
         desc="源引 GEO：面向中小企业的生成式引擎优化产品——诊断 → 策略 → 执行 → 回测四段闭环，四层诊断、文章 Agent 与 Web + App 模拟器实测。",
+        brand_tag="GEO",
     ),
     dict(
         out="cases/personal-agent.html",
@@ -63,10 +64,6 @@ PAGES = [
         title="Personal Agent：把个人助手做成下一个入口｜AI 产品作品集",
         desc="Personal Agent：从第一性原理出发的本地优先个人 Agent。语音优先、插件化能力、本地记忆，以及用 DeepSeek Harness 与规范驱动开发把产品做出来的全过程。",
         brand_tag="Personal Agent",
-        site_description="两个独立完成的 AI 产品案例：源引 GEO 与 Personal Agent。",
-        footer_tagline="两个独立完成的 AI 产品案例：源引 GEO、Personal Agent。<br>写清问题、取舍、证据与边界。",
-        footer_projects='          <li><a href="/cases/geo.html">源引 GEO</a></li>\n          <li><a href="/cases/personal-agent.html">Personal Agent</a></li>',
-        footer_copyright="Personal Agent 项目案例",
     ),
 ]
 

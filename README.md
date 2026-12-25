@@ -15,7 +15,7 @@ site/
 ├─ src/
 │  ├─ base.html             页面骨架（head / 页头 / 页脚，含 {{title}} 等占位符）
 │  └─ pages/
-│     ├─ index.html         首页：源引 GEO 项目总览
+│     ├─ index.html         首页：源引 GEO 与 Personal Agent 项目总览
 │     └─ cases/
 │        ├─ geo.html        源引 GEO 完整案例
 │        └─ personal-agent.html  Personal Agent 完整案例
