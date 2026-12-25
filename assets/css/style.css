@@ -188,6 +188,10 @@ code {
   color: var(--muted);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
 }
