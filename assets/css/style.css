@@ -2388,27 +2388,18 @@ tr:last-child td {
 
 .pa-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
   align-items: start;
 }
 
 .pa-gallery-grid img {
   width: 100%;
+  aspect-ratio: 696 / 1532;
+  object-fit: cover;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: #0b1220;
-}
-
-.pa-prototype {
-  max-width: 330px;
-  margin: 2.2rem auto;
-}
-
-.pa-prototype img {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
 }
 
 .pa-lanes {
@@ -2480,11 +2471,7 @@ tr:last-child td {
 
 @media (max-width: 560px) {
   .pa-gallery-grid {
-    gap: 10px;
-  }
-
-  .pa-prototype {
-    max-width: 300px;
+    gap: 8px;
   }
 
   .pa-lanes {
