@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import http.server
 import pathlib
 import shutil
@@ -132,6 +133,7 @@ def build() -> None:
     (PUB / ".nojekyll").write_text("", encoding="utf-8")
 
     base = (SRC / "base.html").read_text(encoding="utf-8")
+    css_version = hashlib.sha256((ASSETS / "css" / "style.css").read_bytes()).hexdigest()[:10]
 
     def write_page(out: str, nav: str, title: str, desc: str, body: str, **options) -> None:
         dest = PUB / out
@@ -146,6 +148,7 @@ def build() -> None:
             canonical=canonical,
             nav=nav_html(nav),
             content=body,
+            css_version=css_version,
             year=str(YEAR),
             **meta,
         ))

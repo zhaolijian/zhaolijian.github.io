@@ -10,7 +10,7 @@
     <dl class="case-meta">
       <div><dt>我的角色</dt><dd>产品负责人 + 全栈实现<br>（独立完成 · AI 协作）</dd></div>
       <div><dt>时间</dt><dd>2026-11 起 · 持续迭代 6 周</dd></div>
-      <div><dt>产品形态</dt><dd>iPhone PWA · 微信 · DSH 插件页面 · macOS 卡片</dd></div>
+      <div><dt>产品形态</dt><dd>iPhone PWA（终局入口）<br>微信（过渡） · DSH 管理页 · macOS 卡片</dd></div>
       <div><dt>技术栈</dt><dd>TypeScript · Node.js · SQLite · DeepSeek Harness · LiveKit · Seeduplex</dd></div>
     </dl>
   </div>
@@ -23,7 +23,7 @@
       <div class="callout tldr">
         <span class="label">30 秒速览</span>
         <ul>
-          <li><strong>终局判断</strong>：Personal Agent 不该是手机上的又一个 App。载体从手机、眼镜、腕带到更远，交互向语音乃至意念收敛；工作与生活最终会共用同一个 Personal Agent。</li>
+          <li><strong>终局判断</strong>：Personal Agent 不该是手机上的又一个 App。载体从手机、眼镜、腕带到更远，交互向语音乃至意念收敛；工作与生活最终会共用同一个 Personal Agent，入口最终只保留一个：iPhone PWA。</li>
           <li><strong>当前切口</strong>：在今天的设备上，把手机默认页缩成一个「拨通」，把管理交给 DSH；能力已拆成两个独立插件 + 一个实时语音运行面，朝「一切皆插件」继续演进。</li>
           <li><strong>已经做到</strong>：微信、DSH 页面、iPhone 语音与 macOS 卡片共享本地数据；关注、日程、语音记忆、播客共听已实现，并有自动验证与隔离运行记录；改版前 P0 真机连续通话 13m15s，真实 DSH 对一通合成语音样本跑通复盘，整段删除已实测。</li>
           <li><strong>实现方式</strong>：用 DeepSeek Harness（DSH）的插件、工具、页面与会话做底座；用 PRD、ADR、设计、测试计划和 AGENTS.md 路由，让 AI 能持续工作而不是一次性生成。</li>
@@ -126,7 +126,7 @@
         <article class="pa-capability">
           <span class="pa-cap-num">02 / 行动</span>
           <h3>日程、提醒与简报</h3>
-          <p>在微信里说「明天 10 点提醒我开会」；时间与指代含糊先问，写进 <code>day.sqlite</code>，到点发回微信。今天安排、收件箱、模板简报与周计划都在同一个入口，由 9 个白名单工具完成。</p>
+          <p>当前阶段在微信里说「明天 10 点提醒我开会」；时间与指代含糊先问，写进 <code>day.sqlite</code>，到点发回微信。今天安排、收件箱、模板简报与周计划都在同一个入口，由 9 个白名单工具完成。</p>
           <p class="pa-cap-result">一句话之后，有回执、有落库、有边界。</p>
         </article>
         <article class="pa-capability">
@@ -145,7 +145,7 @@
       <p>四类能力最后都回到同一个地方：<strong>本地、可回查、由用户掌握的记忆</strong>。这也是为什么手机只留一个拨通，而能力并没有变少。</p>
 
       <h2 id="dsh-pages">DSH 工作台：把查看、<span class="pa-nowrap">回查</span>和管理放在该在的地方</h2>
-      <p>手机把最短路径留给说话和拨通，DSH 则承载「看见、回查、整理」的管理面。三个原生页面通过插件进入 DSH 侧栏，与微信、桌面卡片和语音共享本地数据库——聊天框只是入口之一，不是个人 Agent 的全部。</p>
+      <p>手机把最短路径留给说话和拨通，DSH 则承载「看见、回查、整理」的管理面。三个原生页面通过插件进入 DSH 侧栏，与微信、桌面卡片和语音共享本地数据库——它们是管理与查看面，不是又一个入口。</p>
 
       <div class="pa-wide">
         <div class="pa-dsh-gallery">
@@ -169,10 +169,11 @@
 
       <h2 id="architecture">系统架构：DSH 做宿主，能力按插件边界生长</h2>
       <p>「一切皆插件」是这个项目的架构方向：不是把代码拆小，而是让每项能力有清晰的装载、授权、组合和替换边界。目前切出的三层是：DSH 负责会话、模型、工具、页面与 Host 内后台任务；关注与 Personal Agent 以两个独立插件交付；实时语音因为要长期持有 WebRTC 连接与音频状态，放在独立的 <code>voice-pwa</code> 运行面。下一步，是把单个能力也收进统一的插件契约。</p>
+      <p><strong>入口判断：</strong>当前微信与 iPhone PWA 并存，终局只保留一个——iPhone PWA。微信是过渡入口：能承接文字回执与轻操作，却承载不了实时语音通话、打断与共听的一体化体验；DSH 原生页面与 macOS 卡片是管理 / 辅助面，不作为入口。</p>
       <div class="pa-wide">
         <figure class="figure pa-arch-figure">
           <div class="figure-scroll" tabindex="0" role="group" aria-label="Personal Agent on DeepSeek Harness 架构图，可横向滚动查看">
-            <img src="/assets/img/pa-architecture.svg" width="1200" height="800" loading="lazy" alt="Personal Agent on DeepSeek Harness 架构图：iPhone PWA 经 voice-pwa 连接 LiveKit 与 Seeduplex；微信经 dsh-im 进入 DeepSeek Harness；dsh-my-follows 与 dsh-personal-agent 通过会话、模型、工具、页面 slot 与 Host 后台任务读写本地 SQLite；macOS 卡片直接读写 day.sqlite">
+            <img src="/assets/img/pa-architecture.svg" width="1200" height="800" loading="lazy" alt="Personal Agent on DeepSeek Harness 架构图：终局入口只有 iPhone PWA，经 voice-pwa 连接 LiveKit 与 Seeduplex；微信是当前过渡入口，经 dsh-im 进入 DeepSeek Harness；DSH 原生页面与 macOS 卡片是管理与辅助面；dsh-my-follows 与 dsh-personal-agent 通过会话、模型、工具、页面 slot 与 Host 后台任务读写本地 SQLite">
           </div>
           <figcaption>架构总览：DeepSeek Harness 是插件宿主，<code>dsh-my-follows</code> 与 <code>dsh-personal-agent</code> 在其内运行；iPhone 语音走独立 <code>voice-pwa</code>，两个运行面共享本地 SQLite，macOS 卡片直接读写 <code>day.sqlite</code>。窄屏可在图内左右滑动。 <a href="/assets/img/pa-architecture.svg" target="_blank" rel="noopener">打开原图</a></figcaption>
         </figure>
@@ -182,7 +183,7 @@
         <div class="pa-lanes">
           <div class="pa-lane">
             <span class="pa-lane-kicker">DSH · 插件宿主</span>
-            <b>微信 · DSH 页面 · macOS 卡片</b>
+            <b>微信（过渡） · DSH 管理页 · macOS 卡片</b>
             <p>会话、模型、工具、页面 slot 与 Host 内后台任务由 DSH 承载；状态型能力以两个插件交付。</p>
             <ul>
               <li><code>dsh-my-follows</code>：采集、摘要、关注页</li>
@@ -192,7 +193,7 @@
           </div>
           <div class="pa-lane">
             <span class="pa-lane-kicker">voice-pwa · 实时运行面</span>
-            <b>iPhone PWA · LiveKit · Seeduplex</b>
+            <b>iPhone PWA（终局入口） · LiveKit · Seeduplex</b>
             <p>常驻长连接与实时音频状态需要独立进程；12 个工具只在语音会话内注册。</p>
             <ul>
               <li>6 个共听工具 + 6 个记忆 / 卡片工具</li>
@@ -201,10 +202,10 @@
             </ul>
           </div>
         </div>
-        <div class="pa-data-bar"><b>共享的本地数据：</b><code>my-follows/pa.sqlite</code> · <code>personal-agent/*.sqlite</code>（day / personal / memory）——每个入口按职责读写，不是每个入口一套数据。</div>
+        <div class="pa-data-bar"><b>共享的本地数据：</b><code>my-follows/pa.sqlite</code> · <code>personal-agent/*.sqlite</code>（day / personal / memory）——每个界面按职责读写，不是每个界面一套数据。</div>
       </div>
-      <p><strong>目前的插件化有三个落点：</strong>独立交付（<code>dsh-my-follows</code> 与 <code>dsh-personal-agent</code>）、场景组合（<code>personal</code> preset 决定这次会话能看见哪些工具）、页面扩展（三个原生页面进入 DSH 侧栏 slot）。新增一种能力时沿用同样的边界：一个数据归属、一组工具、一个入口，不把已有页面改成大而全的单体。</p>
-      <p>两个运行面不共享进程，却共享同一份本地数据。语音里说「明天 10 点提醒我」、DSH 日程页、桌面卡片与手机问「今天有什么安排」，读写的是同一个 <code>day.sqlite</code>；没有任何一个入口拥有一份私有副本。</p>
+      <p><strong>目前的插件化有三个落点：</strong>独立交付（<code>dsh-my-follows</code> 与 <code>dsh-personal-agent</code>）、场景组合（<code>personal</code> preset 决定这次会话能看见哪些工具）、页面扩展（三个原生页面进入 DSH 侧栏 slot）。新增一种能力时沿用同样的边界：一个数据归属、一组工具、一个挂载点，不把已有页面改成大而全的单体。</p>
+      <p>两个运行面不共享进程，却共享同一份本地数据。在微信里说「明天 10 点提醒我」、DSH 日程页、桌面卡片与手机问「今天有什么安排」，读写的是同一个 <code>day.sqlite</code>；没有任何一个运行面拥有一份私有副本。</p>
 
       <h2 id="code-structure">代码结构：架构在仓库里的投影</h2>
       <div class="table-wrap">
@@ -314,10 +315,11 @@ scripts/         文档 / 架构 / 可移植性检查</pre>
       <ul>
         <li><strong>运行边界</strong>：需要 Mac 开着，DSH、<code>voice-pwa</code> 与 LiveKit 在线；PWA 以前台与屏幕常亮为主。</li>
         <li><strong>数据边界</strong>：本地 SQLite 是权威数据；摘要与复盘所需的字幕、转写或公开资料会送当前模型，实时语音经 Seeduplex，通话文字送当前模型生成复盘；音频不落盘，文字保留至用户删除。</li>
-        <li><strong>行动边界</strong>：不替用户给别人发消息、支付或删除文件；每个入口只拿一组固定白名单，不因一次任务临时扩权，也不自动建立长期画像。</li>
+        <li><strong>行动边界</strong>：不替用户给别人发消息、支付或删除文件；每类会话只拿一组固定白名单，不因一次任务临时扩权，也不自动建立长期画像。</li>
       </ul>
       <ol class="steps">
         <li><b>把语音优先版真机走完。</b>完整手势、语音续聊、任务卡触控与共听外放 / 耳机回声继续真机走查；用户反馈的无字幕播客「打断后定位刚才那句话」已进入下一轮。</li>
+        <li><b>把入口收敛到一个。</b>让当前在微信侧完成的日程、提醒与简报，也能从 iPhone PWA 用语音完成；微信只保留过渡期用途。</li>
         <li><b>把能力库继续插件化。</b>让共听、简报、卡片等能力可以独立启用、授权与替换；同一套能力库按工作 / 生活场景组合，朝同一个 Personal Agent 收敛。</li>
         <li><b>把「有用」验出来。</b>用 20–30 条真实问题测本地回查，用 5–10 通真实通话看复盘是否真的帮人回忆；让判断来自真实使用，而不是模型自评。</li>
       </ol>
