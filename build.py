@@ -59,8 +59,8 @@ PAGES = [
     dict(
         out="cases/personal-agent.html",
         nav="personal-agent",
-        title="Personal Agent：把个人助手留在自己的 Mac 上｜AI 产品作品集",
-        desc="Personal Agent：本地优先的个人 Agent——我的关注、微信里的日程与提醒、iPhone 语音通话与记忆、播客共听。记录产品判断、架构、实现与验收证据。",
+        title="Personal Agent：把个人助手做成下一个入口｜AI 产品作品集",
+        desc="Personal Agent：从第一性原理出发的本地优先个人 Agent。语音优先、插件化能力、本地记忆，以及用 DeepSeek Harness 与规范驱动开发把产品做出来的全过程。",
         brand_tag="Personal Agent",
         site_description="两个独立完成的 AI 产品案例：源引 GEO 与 Personal Agent。",
         footer_tagline="两个独立完成的 AI 产品案例：源引 GEO、Personal Agent。<br>写清问题、取舍、证据与边界。",

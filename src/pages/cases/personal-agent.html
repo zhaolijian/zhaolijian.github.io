@@ -1,16 +1,16 @@
-<section class="case-hero">
+<section class="case-hero pa-hero">
   <div class="wrap">
     <div class="kicker">
-      <span>本地优先 · 个人 Agent</span>
-      <span>产品 &amp; 全栈</span>
-      <span>Personal Agent</span>
+      <span>本地优先 · Personal Agent</span>
+      <span>产品判断 × 全栈实现</span>
+      <span>2026.11 — 至今</span>
     </div>
-    <h1>Personal Agent：把个人助手留在自己的 Mac 上</h1>
-    <p class="lede">一个跑在真实 Mac、微信和 iPhone 上的本地优先个人 Agent。从「我的关注」开始，它逐步把信息过载、日程提醒、语音通话、播客共听和通话复盘收进同一套本地数据与受控工具：既能回答，也能执行；关键记录可回查，整理稿可改，整段记录可删。</p>
+    <h1>Personal Agent：<span class="pa-h1-tail">把个人助手<br class="pa-h1-br">做成下一个入口</span></h1>
+    <p class="lede">一个已经跑在真实 Mac、微信与 iPhone 上的本地优先 Personal Agent。我的终局判断是：手机只是载体之一，语音是当下最可行的交互，工作与生活终会收进同一个人格；能力则应当像插件一样生长。这个项目从第一性原理倒推，把判断做成了一个今天就能用的系统。</p>
     <dl class="case-meta">
-      <div><dt>我的角色</dt><dd>产品负责人 + 全栈实现（独立完成）</dd></div>
-      <div><dt>状态</dt><dd>2026-11 起 · 持续迭代 6 周 · 多轮真实运行面验收</dd></div>
-      <div><dt>产品形态</dt><dd>DSH 原生页面 · 微信入口 · iPhone PWA · macOS 桌面卡片</dd></div>
+      <div><dt>我的角色</dt><dd>产品负责人 + 全栈实现<br>（独立完成 · AI 协作）</dd></div>
+      <div><dt>时间</dt><dd>2026-11 起 · 持续迭代 6 周</dd></div>
+      <div><dt>产品形态</dt><dd>iPhone PWA · 微信 · DSH 插件页面 · macOS 卡片</dd></div>
       <div><dt>技术栈</dt><dd>TypeScript · Node.js · SQLite · DeepSeek Harness · LiveKit · Seeduplex</dd></div>
     </dl>
   </div>
@@ -23,169 +23,303 @@
       <div class="callout tldr">
         <span class="label">30 秒速览</span>
         <ul>
-          <li><strong>做什么</strong>：一套围绕个人真实生活运行的本地 Agent——「我的关注」负责信息摄入，微信/日程负责把话变成行动，iPhone 语音负责实时对话，通话整理负责把说过的话留下来。</li>
-          <li><strong>我的角色</strong>：独立完成调研、产品定义、PRD、架构与数据/权限设计、前后端实现、真机验收。</li>
-          <li><strong>关键判断</strong>：本地优先；工具权限先收窄再谈能力；有依据才回答；手机只留一个“拨通”，管理放到桌面。</li>
-          <li><strong>做到哪一步</strong>：微信与 DSH 页面核心链路、语音通话与复盘、播客共听和 DSH 后台删除都已跑通；数字与口径见下方。语音优先版的完整真机手势、共听外放回声与部分失败分支仍在验收，不写成已通过。</li>
+          <li><strong>终局判断</strong>：Personal Agent 不该是手机上的又一个 App。载体从手机、眼镜、腕带到更远，交互向语音乃至意念收敛；工作与生活最终会共用同一个人格。</li>
+          <li><strong>当前切口</strong>：在今天的设备上，把手机默认页缩成一个「拨通」，把管理交给 DSH；能力已拆成两个独立插件 + 一个实时语音运行面，朝「一切皆插件」继续演进。</li>
+          <li><strong>已经做到</strong>：微信、DSH 页面、iPhone 语音与 macOS 卡片共享本地数据；关注、日程、语音记忆、播客共听已实现，并有自动验证与隔离运行记录；改版前 P0 真机连续通话 13m15s，真实 DSH 对一通合成语音样本跑通复盘，整段删除已实测。</li>
+          <li><strong>实现方式</strong>：用 DeepSeek Harness（DSH）的插件、工具、页面与会话做底座；用 PRD、ADR、设计、测试计划和 AGENTS.md 路由，让 AI 能持续工作而不是一次性生成。</li>
         </ul>
       </div>
 
+      <nav class="pa-toc" aria-label="页面目录">
+        <a href="#thesis">终局判断</a>
+        <a href="#principles">设计约束</a>
+        <a href="#interface">界面减法</a>
+        <a href="#capabilities">四类能力</a>
+        <a href="#dsh-pages">DSH 工作台</a>
+        <a href="#architecture">系统架构</a>
+        <a href="#code-structure">代码结构</a>
+        <a href="#ai-workflow">AI 工作法</a>
+        <a href="#evidence">验证</a>
+        <a href="#next">边界与下一步</a>
+      </nav>
+
       <div class="stat-strip" role="group" aria-label="Personal Agent 项目关键数字">
-        <div class="stat"><b>13m15s</b><span>改版前 P0 真机通话<br>14 用户 / 13 助手轮次</span></div>
+        <div class="stat"><b>1</b><span>个拨通<br>语音优先版默认首页</span></div>
+        <div class="stat"><b>13m15s</b><span>改版前 P0 真机通话<br>用户 14 轮<br>助手 13 轮</span></div>
         <div class="stat"><b>9</b><span>微信会话白名单工具<br>无 shell / 文件权限</span></div>
-        <div class="stat"><b>12</b><span>语音会话内工具<br>共听 6 + 记忆与卡片 6</span></div>
-        <div class="stat"><b>0</b><span>持久保存的音频<br>只保留文字与元数据</span></div>
+        <div class="stat"><b>0</b><span>持久保存的音频<br>只留文字与元数据</span></div>
       </div>
-      <p class="pa-fine">统计口径（2026-12-25）：主仓 <code>pnpm verify</code> 736 项（不含 voice-pwa 与 desktop-widget）；voice-pwa 另跑 <code>npm test --prefix tools/voice-pwa</code> 122 项。未验项见文末。</p>
+      <p class="pa-fine">口径：1 个拨通为 D-128 语音优先版的默认首页；13m15s 为改版前 P0 真机基线；9 为微信 <code>personal</code> 会话白名单工具；0 为本地持久保存的音频。自动验证见文末。</p>
 
-      <h2>问题：个人 Agent 不缺一次惊艳的回答，缺长期可信的在场</h2>
-      <p>很多通用聊天助手只活在当前会话里：它不知道我关注谁、今天有什么安排、上一通电话聊到了哪里。它也可以更主动，代价往往是交出更多账号、文件和浏览记录，把生活搬上一台云电脑。</p>
-      <p>我想验证另一种做法：Agent 长在我自己的 Mac 上，从真实、高频、低风险的小事开始，只拿完成当前任务需要的上下文；每一个结论尽量回到本地数据，每一个写操作都有边界，关键记录可回查、整理稿可改、整段记录可删。</p>
-      <ul>
-        <li><strong>信息太多</strong>：关注的创作者比能看的更多，推荐流替我决定“值得看”。我需要的是不漏、不重复、由自己判断。</li>
-        <li><strong>工具太远</strong>：日程、提醒、关注查询散在不同 App，能一句话解决的事不想切五个界面。</li>
-        <li><strong>记忆太短</strong>：电话里说清的计划，挂断就散；共听播客时的想法，也无法和之后的对话接上。</li>
-      </ul>
+      <h2 id="thesis">终局判断：Agent 不是手机上的又一个 App</h2>
+      <p>个人 Agent 缺的不是一次更惊艳的回答，而是长期在场的记忆，以及把意图落到行动的能力。今天做一件事，路径通常是：打开 App → 找到功能 → 输入 → 再跳到另一个 App。Personal Agent 把顺序反过来：先接住意图，再调用当前需要的能力，最后把结果与记忆留下。用第一性原理拆，它的核心只有三件事：<strong>持续在场的上下文、理解意图、可组合的行动能力</strong>。手机、屏幕、App 都是这三件事在不同阶段的实现方式。</p>
 
-      <h2>一次界面减法：为什么手机主屏最后只剩一个“拨通”</h2>
-      <p>第一版语音 PWA 的功能很多：最近对话、继续按钮、回忆输入框、删除、共听卡、播客列表。13 分钟长通和一轮原型走查之后，我回头看了它真正被使用的样子——拨通、说话、打断、挂断。那些管理入口把最短路径挤长了，也把“像打电话”变成了“像操作一个后台”。</p>
-      <p>语音优先改版（D-128）做了一次大幅删减：默认页只剩 Personal Agent、在线状态和一个拨通；静默 3 秒由 assistant 主动问“接着上次还是新会话”；用户先说话就取消开场；“继续上次”“上次的核心要点”“今天有什么安排”全部通过语音触发；今日任务和核心要点只在被问到后，以一张可收起的卡片出现；共听没有列表或状态卡，只在播放中留一个“暂停并提问”的最小兜底；历史、删除、整理都移到 DSH 后台。</p>
-      <p>这次改版最重要的不是减少控件，而是确认了能力层和交互层没有绑死：后端工具、数据、共听管线全部保留，手机端的任务被重新定义成“此刻最短的意图”。</p>
+      <div class="pa-horizon" role="list" aria-label="从载体与交互看 Personal Agent 的终局">
+        <div class="pa-stage" role="listitem">
+          <span class="pa-stage-kicker">载体 · 现在</span>
+          <b>手机</b>
+          <p>屏幕承担可视化，App 把能力切成孤岛——这是今天要面对的现实。</p>
+        </div>
+        <div class="pa-stage" role="listitem">
+          <span class="pa-stage-kicker">载体 · 下一步</span>
+          <b>智能眼镜</b>
+          <p>我倾向于把它看作下一阶段最合适的载体：第一视角、不占手；腕带、手表、耳机、耳饰、项链也都可以成为感知与输入节点。</p>
+        </div>
+        <div class="pa-stage" role="listitem">
+          <span class="pa-stage-kicker">交互 · 现在</span>
+          <b>语音优先</b>
+          <p>语音是当下最可行、最低摩擦的主入口；在安静或公共场合仍有不便，屏幕只做确认和管理。</p>
+        </div>
+        <div class="pa-stage" role="listitem">
+          <span class="pa-stage-kicker">交互 · 更远</span>
+          <b>非侵入式脑机接口</b>
+          <p>如果技术成熟，输入会从「说出来」继续收敛到「意念」，由意图直接驱动，而不必经过控件。</p>
+        </div>
+      </div>
+      <p class="pa-fine">这是我的长期判断，不是对时间点的预测，也不是对当前产品能力的承诺。</p>
+
+      <p>今天的 WorkBuddy 等工作类助手、Muse 与 Today.ai 等生活类助手，分别在各自的高频场景里变得更好。这是当下的中间形态。长期看，工作与生活的边界会被同一份上下文、同一个人格与同一套授权打通，用户不需要两个互不相识的 Personal Agent。</p>
+
+      <div class="pa-equation" aria-label="Personal Agent 的第一性原理：持续在场的上下文，加上意图理解，再加上可插拔的行动能力">
+        <span>Personal Agent</span>
+        <span class="op">=</span>
+        <b>持续在场的上下文</b>
+        <span class="op">+</span>
+        <b>意图理解</b>
+        <span class="op">+</span>
+        <b>可插拔的行动能力</b>
+      </div>
+      <p>所以这个项目把这三个要素落到今天：<strong>把上下文留在本地，把交互减到一句话，把能力做成可插拔的边界。</strong>这三件事成立后，载体变化时，用户不必重新学一个 App。</p>
+
+      <h2 id="principles">设计约束：先把不做什么定下来</h2>
+      <p>终局判断只提供方向。真正让产品成立的，是今天愿意为之放弃什么。</p>
+      <div class="decisions">
+        <div class="decision"><b>先减少，再增加</b><p>手机默认页只保留一个「拨通」；任务与要点在用户问起时才出现；历史、编辑、删除全部放回 DSH 管理面。</p></div>
+        <div class="decision"><b>本地优先，不是离线表演</b><p>权威数据在 Mac 的 SQLite；PWA 经 Tailscale 访问；内容采集与播客匿名获取不读登录 Cookie；音频不落盘。</p></div>
+        <div class="decision"><b>权限即产品</b><p>微信会话只挂 9 个白名单工具，语音会话只有 12 个工具；shell、文件、子代理、插件管理一律拒绝。范围不靠提示词自律，靠策略与测试锁定。</p></div>
+        <div class="decision"><b>有据才答，记忆归用户</b><p>摘要标明依据，回查带出处，时间对齐质量透明；原话不改写，整理稿可编辑，整段记录可删除。</p></div>
+      </div>
+
+      <h2 id="interface">一次界面减法：手机最后只留下一个「拨通」</h2>
+      <p>第一版语音 PWA 把能力都摆上了主屏：最近对话、继续按钮、回忆输入框、删除、共听卡、播客列表。跑通 13 分钟真机长通后，我问了一个更产品的问题：如果 Personal Agent 的终局是「一句话」，今天的手机为什么还像一个后台？</p>
+      <p>D-128 于是把交互重新排队：默认页只剩品牌、在线状态和一个拨通；静默 3 秒，助手先问「接着上次，还是新会话」，用户先说就取消开场；续聊、要点和今日安排都由语音触发；任务卡只在被问到时出现，一张接一张，不成为常驻仪表盘；历史、编辑、删除回到 DSH；播客共听只在播放中留一个「暂停并提问」的兜底。</p>
+      <p>这不是把功能删掉。后端工具、数据与共听管线都还在，变的是到达能力的路径：从「找控件」变成「说意图」。这正是终局判断在今天的一次具体落点。</p>
 
       <figure class="figure pa-gallery">
         <div class="pa-gallery-grid">
           <img src="/assets/img/pa-voice-home.webp" alt="iPhone 主屏 PWA 的语音优先首页：Personal Agent、在线状态和一个绿色的拨通按钮" width="696" height="1532" loading="lazy">
           <img src="/assets/img/pa-voice-in-call.webp" alt="iPhone 主屏 PWA 通话中：波形、通话中状态和底部挂断按钮" width="696" height="1532" loading="lazy">
         </div>
-        <figcaption>真实 iPhone 界面走查（2026-12-25）：左为默认页（品牌、在线状态与一个拨通），右为通话中（波形与挂断）；没有历史、说明文字或常驻共听卡。</figcaption>
+        <figcaption>真实 iPhone 界面走查（2026-12-25）：默认页与通话中。界面只保留品牌、在线状态、拨通与挂断。</figcaption>
       </figure>
       <figure class="figure pa-prototype">
         <img src="/assets/img/pa-voice-task-card.webp" alt="语音优先版设计原型：通话中悬浮一张今日任务卡，列出三项任务与时间" width="425" height="900" loading="lazy">
-        <figcaption>按需卡片的设计原型（合成任务数据）：assistant 调 <code>show_today_tasks</code> 后，今日任务才从底部浮起；一张卡替换一张卡，不成为常驻仪表盘。</figcaption>
+        <figcaption>按需卡片的设计原型（合成任务数据）：答案不是一个更满的主屏，而是一张在恰当时刻出现、用完就收起的卡。</figcaption>
       </figure>
 
-      <h2>设计原则：先决定什么不做，再决定做什么</h2>
-      <div class="decisions">
-        <div class="decision"><b>本地是数据主权，不是离线浪漫</b><p>权威数据都在本机 SQLite；云端只处理当前任务需要的文本与实时语音。内容采集与播客匿名获取不读登录 Cookie；不持久保存音频；摘要与外部检索记入出网账本；PWA 只通过 Tailscale 访问。</p></div>
-        <div class="decision"><b>工具权限是产品的一部分</b><p>微信里的 personal 会话只暴露经过测试锁定的 9 个工具；shell、文件、子代理、插件管理一律拒绝。名单、persona、preset 与文档由自动测试校验，新工具出现时 deny 名单会重算。</p></div>
-        <div class="decision"><b>回答必须有依据，失败要说清楚</b><p>摘要标明“平台字幕 / 公开资料 / 本地转写”；语音卡片只取本地真实数据；回查没证据就说没找到；共听按 timed / estimated / none 标清对齐质量，不假装理解全文。</p></div>
-        <div class="decision"><b>记忆是用户的，不是产品的资产</b><p>带时间戳的文字保留到用户删除；不自动抽取长期画像，不引入 embedding。整理稿可编辑、可删；删除会话会级联清理原话、复盘与共听记录。</p></div>
+      <h2 id="capabilities">四类能力：看见、行动、开口、一起听</h2>
+      <p>关注提供内容，日程接住行动，语音把两者说清楚，共听把内容带进对话；最后都写进同一份本地记忆。</p>
+      <div class="pa-capabilities">
+        <article class="pa-capability">
+          <span class="pa-cap-num">01 / 看见</span>
+          <h3>我的关注</h3>
+          <p>RSS、yt-dlp 与匿名公开接口采集 YouTube、B 站更新，首次每源最近 3 条，之后只入库新内容。页面打开只读本地，不造推荐分、不做未读角标；平台字幕、公开资料与本地转写按来源标注，转写前先告知预计耗时并征得确认。</p>
+          <p class="pa-cap-result">不漏、不重复，不替你判断值不值得看。</p>
+        </article>
+        <article class="pa-capability">
+          <span class="pa-cap-num">02 / 行动</span>
+          <h3>日程、提醒与简报</h3>
+          <p>在微信里说「明天 10 点提醒我开会」；时间与指代含糊先问，写进 <code>day.sqlite</code>，到点发回微信。今天安排、收件箱、模板简报与周计划都在同一个入口，由 9 个白名单工具完成。</p>
+          <p class="pa-cap-result">一句话之后，有回执、有落库、有边界。</p>
+        </article>
+        <article class="pa-capability">
+          <span class="pa-cap-num">03 / 开口</span>
+          <h3>语音与记忆</h3>
+          <p>在 iPhone PWA 拨通即说：静默 3 秒主动开场，可以打断，也能说「继续上次」。完整轮次写进 <code>memory.sqlite</code>，被打断的半句不写；挂断后由 DSH Host 内的复盘 worker 生成整理稿，原始轮次不改写。</p>
+          <p class="pa-cap-result">可打断，可续聊，可回查。</p>
+        </article>
+        <article class="pa-capability">
+          <span class="pa-cap-num">04 / 一起听</span>
+          <h3>播客共听</h3>
+          <p>从关注里选一期播客，在同一通电话里一起听；说「小助手」或点「暂停并提问」就暂停。有字幕时用时间轴对齐；没有字幕时如实说明「无法按时间定位」，不假造摘录；能取到的暂停点与摘录才进入整理上下文。</p>
+          <p class="pa-cap-result">把「听到哪里」变成对话的一部分。</p>
+        </article>
       </div>
+      <p>四类能力最后都回到同一个地方：<strong>本地、可回查、由用户掌握的记忆</strong>。这也是为什么手机只留一个拨通，而能力并没有变少。</p>
 
-      <h2>实现了什么：四个动作，最后都落到同一个“可回查”</h2>
-      <div class="diagram">
-        <p class="diagram-title">四个动作 · 都回到同一份本地记忆</p>
-        <div class="flow-chain">
-          <div class="flow-step"><span class="idx">01 看什么</span><b>我的关注</b><span>把 YouTube / B 站更新收进一页；平台简介与按需要点；不造推荐分，不推送。</span></div>
-          <div class="flow-step"><span class="idx">02 做什么</span><b>微信里的 Personal Agent</b><span>一句话记日程、收件箱、提醒与简报；有真实回执，也有先问一句的边界。</span></div>
-          <div class="flow-step"><span class="idx">03 说什么</span><b>有记忆的语音入口</b><span>iPhone 拨通即可说；3 秒主动开场、语音续聊；通话结束留下可看的复盘。</span></div>
-          <div class="flow-step"><span class="idx">04 听完呢</span><b>播客共听与通话整理</b><span>关注里的播客可一起听、可打断提问；过程详记与核心要点回到 DSH。</span></div>
+      <h2 id="dsh-pages">DSH 工作台：把查看、<span class="pa-nowrap">回查</span>和管理放在该在的地方</h2>
+      <p>手机把最短路径留给说话和拨通，DSH 则承载「看见、回查、整理」的管理面。三个原生页面通过插件进入 DSH 侧栏，与微信、桌面卡片和语音共享本地数据库——聊天框只是入口之一，不是个人 Agent 的全部。</p>
+
+      <div class="pa-wide">
+        <div class="pa-dsh-gallery">
+          <figure class="pa-shot pa-shot-wide">
+            <img src="/assets/img/pa-dsh-schedule.webp" alt="DeepSeek Harness 的我的日程日视图：月周切换、日期、三条演示任务与时间轴" width="2340" height="565" loading="lazy">
+            <figcaption><b>我的日程</b> · 月 / 周 / 日视图，与微信和 macOS 卡片共享 <code>day.sqlite</code>；在微信里说的事，在这里成为可勾选、可改期的安排。 <a href="/assets/img/pa-dsh-schedule.webp" target="_blank" rel="noopener">打开原图</a></figcaption>
+          </figure>
+          <div class="pa-shot-row">
+            <figure class="pa-shot">
+              <img src="/assets/img/pa-dsh-follows.webp" alt="DeepSeek Harness 的我的关注页面：来源筛选与视频卡片列表，保留公开视频信息并已移除个人侧栏" width="955" height="510" loading="lazy">
+              <figcaption><b>我的关注</b> · 来源、更新和要点都在一个清单里；页面打开只读本地，不靠推荐流排序。 <a href="/assets/img/pa-dsh-follows.webp" target="_blank" rel="noopener">打开原图</a></figcaption>
+            </figure>
+            <figure class="pa-shot">
+              <img src="/assets/img/pa-dsh-recap.webp" alt="DeepSeek Harness 的通话整理页面：按会话归组的复盘，展开后先看核心要点和详细过程入口，个人内容已替换为演示数据" width="944" height="660" loading="lazy">
+              <figcaption><b>通话整理</b> · 默认按会话收起，展开先看核心要点、再看详细过程；搜索就在页首，编辑与删除收在会话组右侧的 <code>⋯</code> 菜单。 <a href="/assets/img/pa-dsh-recap.webp" target="_blank" rel="noopener">打开原图</a></figcaption>
+            </figure>
+          </div>
+          <p class="pa-fine">三张图均以真实 DSH 页面为底；已移除 DSH 侧栏。<code>我的日程</code> 与 <code>通话整理</code> 的个人内容替换为演示数据；<code>我的关注</code> 保留公开频道内容。</p>
         </div>
       </div>
 
-      <h3>我的关注：把“关注了几十个频道”收成一屏可读完的清单</h3>
-      <p>YouTube 走 RSS 主路径、yt-dlp 兜底；B 站用匿名公开接口和低频轮询。来源可按名称或链接添加、批量导入；首次每源取最近 3 条，之后只入库新条目；页面打开只读本地，不自动联网。第一版故意不做推荐分、不做“为什么值得看”、不加未读红色角标、不主动推送——产品只负责“不漏、不重复、不打扰”。</p>
-      <p>摘要链路没有把“没有字幕”变成黑箱：平台字幕 → 同源公开资料 → 本地离线转写逐级降级，并明确标注依据；前两级自动完成，本地转写默认关闭，下载前会先给出预计耗时、得到确认才开始。长字幕要么完整输入，要么直接告诉用户过长，不截一段假装摘要完整。默认每日 ¥5 预算，摘要与外部检索记入出网账本；内容采集与播客匿名获取不读登录 Cookie。</p>
-
-      <h3>微信里的 Personal Agent：一句话之后，要有一张真实回执</h3>
-      <p>在微信里可以说“明天 10 点开会”“记一下这个想法”“今天有什么安排”“下周帮我排一下”。日程与提醒写入 <code>day.sqlite</code>；时间含糊先问；提到已经过去的时间，先确认“做完了还是没做完”，不替用户猜；提醒到点发回微信，DSH 退出期间错过就不补发并如实标记；不知道有没有投递通道就不承诺推送。另已实现不调模型的模板简报与可勾选周计划，部分真机验收仍在收口。</p>
-      <p>这些能力跑在 DSH 的 <code>personal</code> preset 上，当前只暴露 9 个白名单工具，shell、文件、子代理、插件管理等一律拒绝。DSH「我的日程」和 macOS 桌面卡片共享同一份数据：在微信里说的事，能在月/周/日视图看到，也能在桌面卡片完成、改期、调提醒。</p>
-
-      <h3>语音：一次拨通，能续聊、能回查、能留下复盘</h3>
-      <p>手机入口是独立 PWA：不装原生 App，只经 Tailscale 到本机 <code>voice-pwa</code> 服务、自托管 LiveKit，再接 Seeduplex 全双工语音。改版前的 P0 真机长通是 iPhone 主屏 PWA 连续通话 13 分 15 秒、14 轮用户 / 13 轮助手、正常挂断——先证明“能当电话打”，再谈更多。</p>
-      <p>通话中，每个完整用户轮次和助手回复立刻写入 <code>memory.sqlite</code>；被打断的助手半句不写。新通话可以说“继续上次”：助理先用 <code>list_recent_conversations</code> 查真实候选，再用 <code>resume_conversation</code> 把当前通话和已说轮次重绑回旧会话，取最多 12 条完整轮次、6000 字预算与最近一份已就绪的复盘作为背景，不重新自我介绍，也不声称记得没说完的半句话。</p>
-      <p>挂断后，DSH worker 用默认 LLM 生成自由格式的过程详记、由内容提炼的标题和核心要点。DSH「通话整理」默认只给标题和时间，展开先看核心要点，再看详细过程；原始轮次不变，整理稿可编辑、可删。删除整段对话只在 DSH 有入口，带二次确认；正在通话的会话会被服务端拒绝。</p>
-      <p>一个能说明工程深度的插曲：真机通话里曾持续出现“哧拉”底噪。先做增益 A/B、直接听 Seeduplex 原始输出，再用本地 LiveKit 回环把问题缩到发送链路；最后发现 gateway 每帧的实际间隔约为 20.2–20.6ms，比 WebRTC 消费端需要的 20ms 慢 1–3%。把发送循环改成固定 deadline、超过 40ms 延迟才 resync 后，真机复测底噪消失——这个时钟也复用于共听的混音输出。</p>
-
-      <h3>播客共听：把“听到哪里”变成对话的一部分</h3>
-      <p>说“放一下最新一期”，助理从「我的关注」已入库条目里选播。音频由匿名 yt-dlp → ffmpeg → 24 kHz 单声道 PCM 在内存里流式混入 LiveKit 输出轨，不落盘、不保存、不把音频 URL 或字幕全文交给手机。播放期间麦克风只做本地 SenseVoice 锚点唤醒（默认“小助手”）：播客声音不会直接送给 Seeduplex；检测到锚点或点按“暂停并提问”，才暂停播客、开麦把最近最多 4 秒送进对话。</p>
-      <p>时间对齐优先用同语言字幕的时间轴（timed VTT）；没有就按字符比例估算为 <code>estimated</code>；再没有就是 <code>none</code>。工具和整理都会带着对齐方式回答，能说“大概是这里”，也能说“没有字幕，无法确认”。共听会话、暂停点与播客摘录进入整理上下文，但播客内容不写入轮次，原始文字始终不被改写；整理成功后 <code>podcast_context</code> 清空，共听记录保留到用户删除。</p>
-
-      <h2>系统架构：四个入口，两类运行边界，一组本地数据</h2>
-      <p>产品有四个入口，但不是四个各做一套的“AI 功能”，也不是同一套工具的四个壳：DSH 与 voice-pwa 各自拥有运行边界，真正连在一起的是本地数据与复盘 worker。</p>
+      <h2 id="architecture">系统架构：DSH 做宿主，能力按插件边界生长</h2>
+      <p>「一切皆插件」是这个项目的架构方向：不是把代码拆小，而是让每项能力有清晰的装载、授权、组合和替换边界。目前切出的三层是：DSH 负责会话、模型、工具、页面与 Host 内后台任务；关注与 Personal Agent 以两个独立插件交付；实时语音因为要长期持有 WebRTC 连接与音频状态，放在独立的 <code>voice-pwa</code> 运行面。下一步，是把单个能力也收进统一的插件契约。</p>
       <div class="diagram">
         <p class="diagram-title">两个运行面 · 一组本地数据</p>
         <div class="pa-lanes">
           <div class="pa-lane">
-            <span class="pa-lane-kicker">DSH 运行面</span>
-            <b>微信 · DSH 页面 · 桌面卡片</b>
-            <p>微信经 dsh-im 进入 personal preset；DSH「我的日程」与 macOS 桌面卡片都读写本地日程库。</p>
+            <span class="pa-lane-kicker">DSH · 插件宿主</span>
+            <b>微信 · DSH 页面 · macOS 卡片</b>
+            <p>会话、模型、工具、页面 slot 与 Host 内后台任务由 DSH 承载；状态型能力以两个插件交付。</p>
             <ul>
-              <li>9 个白名单工具：日程 / 收件箱 / 关注 / 简报 / 联网检索</li>
-              <li>DSH Host 提供会话、模型、工具与仅所有者可访问的管理页面</li>
-              <li>桌面卡片直接读写同一个 <code>day.sqlite</code></li>
+              <li><code>dsh-my-follows</code>：采集、摘要、关注页</li>
+              <li><code>dsh-personal-agent</code>：日程、收件箱、简报、提醒、日程页、通话整理</li>
+              <li>微信经 <code>dsh-im</code> 进入 <code>personal</code> preset，只挂 9 个白名单工具</li>
             </ul>
           </div>
           <div class="pa-lane">
-            <span class="pa-lane-kicker">voice-pwa 运行面</span>
+            <span class="pa-lane-kicker">voice-pwa · 实时运行面</span>
             <b>iPhone PWA · LiveKit · Seeduplex</b>
-            <p>独立 Node 服务持有通话状态、实时音频与 <code>memory.sqlite</code>；12 个工具只在语音会话里注册。</p>
+            <p>常驻长连接与实时音频状态需要独立进程；12 个工具只在语音会话内注册。</p>
             <ul>
-              <li>Seeduplex 全双工语音：6 个共听工具 + 6 个记忆/卡片工具</li>
-              <li>DSH 不代理实时音频；PWA 不调用 DSH 工具</li>
-              <li>通话完成后，DSH worker 才接手生成复盘</li>
+              <li>6 个共听工具 + 6 个记忆 / 卡片工具</li>
+              <li>通话结束写回 <code>memory.sqlite</code>，DSH Host 内复盘 worker 接手</li>
+              <li>不把实时音频代理给 DSH；PWA 也不直接碰 DSH 工具</li>
             </ul>
           </div>
         </div>
-        <div class="pa-data-bar"><b>共享的本地数据：</b><code>my-follows/pa.sqlite</code> · <code>personal-agent/day.sqlite</code> · <code>personal.sqlite</code> · <code>memory.sqlite</code>——每个入口按职责读写，不是每个入口一套数据。</div>
+        <div class="pa-data-bar"><b>共享的本地数据：</b><code>my-follows/pa.sqlite</code> · <code>personal-agent/*.sqlite</code>（day / personal / memory）——每个入口按职责读写，不是每个入口一套数据。</div>
       </div>
-      <p><strong>DeepSeek Harness（DSH）是运行底座，不是单点页面。</strong>它在 Mac 上提供模型服务、工具调用、会话、原生页面扩展和后台 worker；关注能力以 <code>dsh-my-follows</code> 插件交付，个人 Agent 以 <code>dsh-personal-agent</code> 插件交付。语音入口是独立 Node 服务，承载 WebRTC 长连接与实时音频状态；代价是两套工具面、两套进程和更多状态边界。</p>
-      <p>一条语音的路径是：<code>iPhone PWA → Tailscale → voice-pwa API/LiveKit → voice-gateway → Seeduplex</code>；完整轮次写入 <code>memory.sqlite</code>，DSH worker 再取待整理记录生成复盘。共享本地数据的结果是：微信说“明天 10 点提醒我”、DSH「我的日程」、桌面卡片上勾掉同一件事，读写的是同一个 <code>day.sqlite</code>；手机问“今天有什么安排”，卡片也从这里读。没有任何一个入口拥有一份私有副本。</p>
+      <p><strong>目前的插件化有三个落点：</strong>独立交付（<code>dsh-my-follows</code> 与 <code>dsh-personal-agent</code>）、场景组合（<code>personal</code> preset 决定这次会话能看见哪些工具）、页面扩展（三个原生页面进入 DSH 侧栏 slot）。新增一种能力时沿用同样的边界：一个数据归属、一组工具、一个入口，不把已有页面改成大而全的单体。</p>
+      <p>两个运行面不共享进程，却共享同一份本地数据。语音里说「明天 10 点提醒我」、DSH 日程页、桌面卡片与手机问「今天有什么安排」，读写的是同一个 <code>day.sqlite</code>；没有任何一个入口拥有一份私有副本。</p>
 
-      <h2>目录结构：按变化的原因拆，而不是按页面拆</h2>
+      <h2 id="code-structure">代码结构：架构在仓库里的投影</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>目录</th><th>放什么，为什么这样放</th></tr></thead>
           <tbody>
-            <tr><td><code>packages/contracts</code></td><td>共享类型、错误、设置、摘要与 ASR 契约；先把跨层语言固定下来。</td></tr>
-            <tr><td><code>packages/kernel</code></td><td>SQLite 仓储、轮询与退避、字幕缓存、外部资料、出网账本；无 UI，可单测，也为将来搬出页面/进程留边界。</td></tr>
-            <tr><td><code>packages/adapters</code></td><td>YouTube / B 站、yt-dlp、本地 ASR、平台公开搜索；把平台差异和限流/失败隔离在这一层。</td></tr>
-            <tr><td><code>packages/bundle</code></td><td><code>dsh-my-follows</code> 插件：关注流页面、来源与设置、按需要点、朗读、卡片追问，以及采集后台的 Host 接线。</td></tr>
-            <tr><td><code>packages/personal-agent</code></td><td><code>dsh-personal-agent</code> 插件：personal preset、日程/收件箱/简报/提醒、工具白名单、DSH 日程页与「通话整理」、复盘 worker。</td></tr>
-            <tr><td><code>tools/voice-pwa</code></td><td>独立 Node 服务 + PWA：HTTPS/WS 代理、LiveKit/Seeduplex 音频桥、共听、唤醒、消息卡片与 <code>memory.sqlite</code>。</td></tr>
-            <tr><td><code>tools/desktop-widget</code></td><td>Swift / AppKit 的 macOS 悬浮卡片；和 DSH 页面共享同一个 <code>day.sqlite</code>，不新建数据副本。</td></tr>
+            <tr><td><code>packages/contracts</code><br><code>kernel</code> · <code>adapters</code></td><td>共享契约、SQLite 仓储 / 轮询 / 出网账本、平台适配器。平台差异止于 adapters，跨来源约束在 kernel。</td></tr>
+            <tr><td><code>packages/bundle</code></td><td><code>dsh-my-follows</code> 插件：关注页、来源与设置、按需要点、朗读，以及采集后台的 Host 接线。</td></tr>
+            <tr><td><code>packages/personal-agent</code></td><td><code>dsh-personal-agent</code> 插件：<code>personal</code> preset、工具白名单、日程 / 简报 / 提醒、DSH 页面与通话复盘 worker。</td></tr>
+            <tr><td><code>tools/voice-pwa</code></td><td>独立 Node 服务 + PWA：LiveKit / Seeduplex 音频桥、共听、唤醒、消息卡片与 <code>memory.sqlite</code>。</td></tr>
+            <tr><td><code>tools/desktop-widget</code></td><td>Swift / AppKit 的 macOS 悬浮卡片；与 DSH 页面共享同一个 <code>day.sqlite</code>，不新建数据副本。</td></tr>
             <tr><td><code>docs/</code> · <code>scripts/</code></td><td>PRD、design、test-plan、ADR、todo 与验收证据；构建、文档同步、架构图和自动检查脚本。</td></tr>
-          </tbody>
-      </table>
-      </div>
-      <p>这个结构是沿着“变化的原因”长出来的：平台差异属于 adapters，跨来源的约束属于 kernel，交互属于 bundle / personal-agent，长期连接的语音属于独立服务。目录不是按页面数拆的，所以加一个页面通常不需要动新包。</p>
-      <p>仓库里的文档不是装饰：ADR 记录重要取舍，PRD 写范围和验收，design 写实现与权限，test-plan 写可执行用例，evidence 保留命令和真机结果。功能写进代码前，先把边界和验收说清楚——一个人开发时，这套文档就是我自己的 review。</p>
-
-      <h2>验证：把“我觉得可用”变成可以复核的证据</h2>
-      <p>这个项目从第一天就按“可证伪”的方式推进：每条结论尽量有命令、日志、截图或真实页面；没验证的项单独列出，不写“应该可以”。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>验证面</th><th>结果与口径</th></tr></thead>
-          <tbody>
-            <tr><td>自动验证</td><td>主仓 736 项测试、voice-pwa 122 项测试通过；<code>pnpm verify</code> 固定跑 portable / typecheck / build / test / smoke / architecture / docs 检查。</td></tr>
-            <tr><td>真实入口</td><td>微信的日程、收件箱、提醒、关注查询与加关注，以及 DSH「我的日程」、日程桌面卡片和「通话整理」，均有真实运行面验收；当前 9 个白名单工具由能力面自动测试锁定。</td></tr>
-            <tr><td>真机语音（改版前 P0）</td><td>iPhone 主屏 PWA 连续通话 13 分 15 秒，14 用户 / 13 助手轮次，正常挂断，输出无裁剪（<code>trimmedBytes=0</code>）。</td></tr>
-            <tr><td>真实复盘（单通共听样本）</td><td>真实 DSH + 默认 LLM 处理一通合成语音的共听通话：生成 284 字过程详记与 5 条核心要点；区分播客观点、用户判断与助手回答；原始轮次未改、<code>podcast_context</code> 成功清空；测试对话删除后数据计数恢复，<code>integrity_check=ok</code>。</td></tr>
-            <tr><td>后台删除</td><td>DSH 页面确认“删除整段对话”后，conversations / calls / turns / call_recaps 四表对应计数归零、页面组消失、PWA 详情 API 404；active 通话返回 409，取消不删除。</td></tr>
-            <tr><td>仍在验收</td><td>语音优先版完整真机手势、语音续聊与卡片触控、播客外放/耳机回声与误唤醒、部分断网/失败分支及模板简报/周计划的部分用例仍待收口；本页不把未验写成通过。</td></tr>
           </tbody>
         </table>
       </div>
+      <p>这个结构按「变化的原因」拆，而不是按页面拆：平台差异属于 adapters，跨来源约束属于 kernel，交互属于插件，长期连接的语音属于独立服务。因此新增一个平台通常只动 adapters；新增一种日程能力只落在 personal-agent 与对应测试。</p>
 
-      <h2>边界与未做</h2>
+      <h2 id="ai-workflow">用 AI 造 AI：把 DSH 当团队，把规范当接口</h2>
+      <p>这个项目还有一个并行目标：验证一套 AI 原生、规范驱动（spec-driven）的开发方式。我不是把需求丢给模型等代码，而是设计上下文、约束和验证，让多个 Agent 能在同一套事实上前进。DeepSeek Harness 既是被构建的产品，也是我构建它时的工作台。</p>
+      <div class="pa-methods">
+        <div class="pa-method">
+          <span class="pa-cap-num">01 · SPEC FIRST</span>
+          <b>规范先行，代码后行</b>
+          <p>新能力先写 PRD 的范围与验收，再写 design 的数据、接口与权限，再写 test-plan 的可执行断言；重要取舍落成 ADR。需求变化先改权威文档，再改代码。例如 D-128：先把「手机只留一个拨通、任务卡按需出现、删除移到 DSH」写进 ADR 与 PRD，再改实现与测试。</p>
+        </div>
+        <div class="pa-method">
+          <span class="pa-cap-num">02 · CONTEXT ROUTER</span>
+          <b>AGENTS.md 是路由器，不是提示词仓库</b>
+          <p>它规定开工先读什么、不同事实由谁说话、改一处要联动哪些文档，以及什么情况必须停下来问用户。Agent 不必一次读完所有历史，也能找到当前事实。</p>
+        </div>
+        <div class="pa-method">
+          <span class="pa-cap-num">03 · VERIFY LOOP</span>
+          <b>用检查器守住一致性</b>
+          <p><code>pnpm verify</code> 固定跑 portable / typecheck / build / test / smoke / architecture / docs:check；能力面测试同时锁工具名单、persona、preset 和文档，漏改一处就让验证失败。</p>
+        </div>
+        <div class="pa-method">
+          <span class="pa-cap-num">04 · AI ROLES</span>
+          <b>AI 承担多个角色，最后仍由我验收</b>
+          <p>把规格、实现、独立审查、真机走查拆给不同 Agent / 会话；我保留产品判断、优先级和最终验收。AI 扩大搜索面，证据收窄结论。</p>
+        </div>
+      </div>
+
+      <div class="pa-wide">
+        <div class="pa-docsys">
+          <pre class="pa-tree" aria-label="项目文档结构示意">docs/
+├─ specs/        3 组 PRD · design · test-plan
+├─ decisions.md  128 条 ADR（只追加 / supersede）
+├─ architecture/ model.json → 图 / BLUEPRINT
+├─ todo.md       任务状态 + 验收证据
+├─ features.md   能力清单
+└─ research/     平台事实与选型
+AGENTS.md        开工顺序 · 权威归属 · DoD
+scripts/         文档 / 架构 / 可移植性检查</pre>
+          <div class="pa-route">
+            <span class="pa-route-kicker">AGENTS.md 的四个路由</span>
+            <div class="pa-route-row"><b>先读什么</b><span>开工顺序 → 有效 ADR → 相关 PRD → design → test-plan → architecture</span></div>
+            <div class="pa-route-row"><b>谁是权威</b><span>范围归 PRD，取舍归 ADR，实现归 design，验证归 test-plan，状态归 todo</span></div>
+            <div class="pa-route-row"><b>改什么联动</b><span>需求 / 选型 / 数据库 / UI 的变更分别触发对应文档、测试与图</span></div>
+            <div class="pa-route-row"><b>什么算完成</b><span>验收证据、自动检查、真实入口验证、文档回写缺一不可</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-strip pa-doc-stats" role="group" aria-label="AI 原生开发留下的资产">
+        <div class="stat"><b>9</b><span>份规格文档<br>覆盖 3 组功能集</span></div>
+        <div class="stat"><b>128</b><span>条 ADR<br>决策只追加，可追溯</span></div>
+        <div class="stat"><b>307</b><span>份验收证据<br>截图、日志与命令结果</span></div>
+        <div class="stat"><b>57</b><span>篇 Markdown 文档入库<br>规范、架构、决策与证据</span></div>
+      </div>
+      <p class="pa-fine">统计口径（2026-12-25）：按仓库当前文件计数；ADR 含历史决策，证据文件包含截图、日志与命令输出。</p>
+
+      <div class="callout pa-story">
+        <span class="label">验证驱动的工程故事</span>
+        <p><strong>真机通话持续出现「哧啦」底噪。</strong>先做增益 A/B、直接听 Seeduplex 原始输出，再用本地 LiveKit 回环缩小范围；最后发现 gateway 每帧实际间隔约 20.2–20.6ms，比 20ms 的消费节拍慢 1–3%。把发送循环改成固定 deadline、超过 40ms 才 resync 后，真机复测底噪消失。这个时钟随后也复用于共听混音输出。</p>
+      </div>
+
+      <p>这套方法留下的不是一段聊天记录，而是下一次 Agent 还能继续工作的仓库：目标、约束、取舍、验证和失败原因都写到了可被读取、也可被推翻的位置。</p>
+
+      <h2 id="evidence">验证：把「我觉得可用」换成可以复核的结果</h2>
+      <p>这个项目从第一天就以可证伪的方式推进：每条结论尽量有命令、日志、截图或真实页面。下面这些数字比「功能列表」更能说明它目前走到了哪里。</p>
+      <div class="pa-proofs">
+        <div class="pa-proof">
+          <span class="pa-proof-kicker">真机 · 通话</span>
+          <b>13m15s</b>
+          <p>改版前 P0：iPhone 主屏 PWA 连续通话 13 分 15 秒，用户 14 轮 / 助手 13 轮，正常挂断，输出无裁剪（<code>trimmedBytes=0</code>）。</p>
+        </div>
+        <div class="pa-proof">
+          <span class="pa-proof-kicker">真实 DSH · 复盘</span>
+          <b>5 条核心要点</b>
+          <p>真实 DSH + 默认 LLM 处理一通合成语音的共听样本，生成 284 字过程详记与 5 条核心要点；区分播客观点、用户判断与助手回答。原始轮次不改写，<code>podcast_context</code> 清空，<code>integrity_check=ok</code>。</p>
+        </div>
+        <div class="pa-proof">
+          <span class="pa-proof-kicker">删除 · 权限</span>
+          <b>整段删除闭环</b>
+          <p>DSH 确认删除整段对话后，conversations / calls / turns / call_recaps 四表对应计数归零；活动通话 409 与取消保留由接口测试覆盖。微信 9 个、语音 12 个工具面由测试锁定。</p>
+        </div>
+        <div class="pa-proof">
+          <span class="pa-proof-kicker">自动验证</span>
+          <b>858 项通过</b>
+          <p>主仓 <code>pnpm verify</code> 736 项 + <code>tools/voice-pwa</code> 122 项，共 858 项自动验证通过（portable / typecheck / build / test / smoke / architecture / docs）。</p>
+        </div>
+      </div>
+      <p class="pa-fine">统计口径（2026-12-25）：13m15s 为改版前 P0 真机基线；5 条核心要点来自一通合成语音的共听样本。语音优先版已完成自动验证、隔离运行与真实 iPhone 界面走查；完整真机流程与部分简报 / 周计划用例在继续验收。</p>
+
+      <h2 id="next">边界与下一步：从能运行，到愿意每天用</h2>
+      <p>这是一个在真实设备上运行的个人产品，不是 24×7 的云服务。边界不是事后补的说明，而是产品选择的一部分：</p>
       <ul>
-        <li><strong>运行边界</strong>：需要 Mac 开着，DSH、voice-pwa、LiveKit 在线，Tailscale 可达；PWA 只承诺前台 + 屏幕常亮，不承诺锁屏/后台通话或来电。不是 24×7 的云服务，也不是原生 App/上架产品。</li>
-        <li><strong>范围边界</strong>：不做云电脑/云 relay、视频共看、通用播放器、任意 URL、离线、倍速/回放、全量屏幕或键鼠记录；内容采集与播客匿名获取不读登录 Cookie；不自动替用户给别人发消息、支付或删除文件，不自动抽取长期画像。</li>
-        <li><strong>数据边界</strong>：语音通话会发送给 Seeduplex；复盘会发送给 DSH 当前配置的模型；播客音频与播放期麦克风不上送 Seeduplex。不持久保存音频；本地文字保留至用户删除，删除级联清理派生内容。</li>
-        <li><strong>已知体验缺口</strong>：没有字幕的播客目前可以播放、也可以被打断提问，但无法可靠定位“刚才说到哪里”，追问只能基于已知对话或请用户补充。这个来自真实使用的反馈已登记为下一轮改进，不把 <code>none</code> 包装成“理解全文”。</li>
+        <li><strong>运行边界</strong>：需要 Mac 开着，DSH、<code>voice-pwa</code> 与 LiveKit 在线；PWA 以前台与屏幕常亮为主。</li>
+        <li><strong>数据边界</strong>：本地 SQLite 是权威数据；摘要与复盘所需的字幕、转写或公开资料会送当前模型，实时语音经 Seeduplex，通话文字送当前模型生成复盘；音频不落盘，文字保留至用户删除。</li>
+        <li><strong>行动边界</strong>：不替用户给别人发消息、支付或删除文件；每个入口只拿一组固定白名单，不因一次任务临时扩权，也不自动建立长期画像。</li>
       </ul>
-
-      <h2>下一步：把“能演示”变成“会持续使用”</h2>
-      <p>它现在是一个能真实运行的独立项目，还不是成熟产品。接下来的优先级也很明确：</p>
       <ol class="steps">
-        <li><b>把语音优先版真机走完</b>：3 秒开场、语音续聊、任务/要点卡的 ×、下滑、语音收起与触控滚动、活动通话中挂断；共听的外放/耳机回声与误唤醒、无字幕播客的“刚才说到哪里”定位，都还要用真实使用来验证。</li>
-        <li><b>把“能回答”验成“有用”</b>：用 20–30 条真实问题测本地回查的检索、引用与无证据识别；用 5–10 通真实通话看复盘是否真的帮人回忆，而不是只证明生成链路可运行。</li>
-        <li><b>长期记忆继续克制</b>：在事实能标来源、能审阅、能删除之前，不做全量画像，也不把“记得多”当作进度。先让用户愿意把下一件事交回来。</li>
+        <li><b>把语音优先版真机走完。</b>完整手势、语音续聊、任务卡触控与共听外放 / 耳机回声继续真机走查；用户反馈的无字幕播客「打断后定位刚才那句话」已进入下一轮。</li>
+        <li><b>把能力库继续插件化。</b>让共听、简报、卡片等能力可以独立启用、授权与替换；同一套能力库按工作 / 生活场景组合，朝同一个 Personal Agent 收敛。</li>
+        <li><b>把「有用」验出来。</b>用 20–30 条真实问题测本地回查，用 5–10 通真实通话看复盘是否真的帮人回忆；让判断来自真实使用，而不是模型自评。</li>
       </ol>
 
       <h2>相关材料</h2>
       <ul>
-        <li>本页由项目的 PRD、design、ADR、test-plan 与验收记录整理。项目在本机运行，无公开在线 Demo；源码、接口与完整证据可在面试中走查。</li>
+        <li>本页由项目内的 PRD、design、test-plan、ADR 与验收证据整理；项目在本机运行，无公开在线 Demo，源码、完整文档与真机记录可在面试中走查。</li>
         <li>另一个项目：<a href="/cases/geo.html">源引 GEO —— 让品牌在 AI 答案里「可被引用」</a></li>
       </ul>
 

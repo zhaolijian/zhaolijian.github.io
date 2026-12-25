@@ -2401,7 +2401,7 @@ tr:last-child td {
 }
 
 .pa-prototype {
-  max-width: 420px;
+  max-width: 330px;
   margin: 2.2rem auto;
 }
 
@@ -2484,10 +2484,414 @@ tr:last-child td {
   }
 
   .pa-prototype {
-    max-width: 320px;
+    max-width: 300px;
   }
 
   .pa-lanes {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Personal Agent case · 2026-12 refinement ---------- */
+.case-body h2[id] {
+  scroll-margin-top: 86px;
+}
+
+.pa-nowrap {
+  white-space: nowrap;
+}
+
+.pa-h1-br {
+  display: none;
+}
+
+.pa-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pa-toc a {
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 0.77rem;
+  line-height: 1.55;
+}
+
+.pa-toc + .stat-strip {
+  margin-top: 0;
+}
+
+.pa-toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+.pa-horizon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 1.7rem 0 0.5rem;
+}
+
+.pa-stage {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 13px 14px 12px;
+}
+
+.pa-stage-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.pa-stage b {
+  display: block;
+  margin: 4px 0 6px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.pa-stage p {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.pa-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 10px;
+  margin: 1.4rem 0 1.3rem;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-family: var(--serif);
+  line-height: 1.7;
+}
+
+.pa-equation > span:first-child {
+  color: var(--accent-ink);
+  font-size: 1rem;
+}
+
+.pa-equation .op {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+}
+
+.pa-equation b {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pa-capabilities,
+.pa-methods,
+.pa-proofs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.8rem 0;
+}
+
+.pa-capability,
+.pa-method,
+.pa-proof {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 17px 18px 15px;
+}
+
+.pa-cap-num {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pa-capability h3 {
+  margin: 0 0 7px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.pa-capability p {
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.pa-capability .pa-cap-result {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--accent-ink);
+}
+
+.pa-method b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pa-method p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.pa-proof-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pa-proof b {
+  display: block;
+  margin: 4px 0 8px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pa-proof p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+.pa-wide {
+  width: min(960px, calc(100% + 240px), calc(100vw - 56px));
+  margin: 2.2rem 0 2rem 50%;
+  transform: translateX(-50%);
+}
+
+.pa-dsh-gallery {
+  margin: 0;
+}
+
+.pa-shot {
+  margin: 0;
+}
+
+.pa-shot img {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.pa-shot figcaption {
+  margin: 10px 2px 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.pa-shot figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pa-shot figcaption a {
+  white-space: nowrap;
+}
+
+.pa-shot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.pa-dsh-gallery .pa-fine {
+  margin: 14px 0 0;
+}
+
+.pa-docsys {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.pa-tree {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--dark);
+  color: #dbe5e1;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  line-height: 1.8;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.pa-route {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.pa-route-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pa-route-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.pa-route-row:first-of-type {
+  border-top: 0;
+}
+
+.pa-route-row b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pa-route-row span {
+  color: var(--ink-soft);
+}
+
+.pa-doc-stats {
+  margin-top: 1.8rem;
+}
+
+.pa-doc-stats .stat {
+  padding: 16px 18px;
+}
+
+.pa-doc-stats .stat b {
+  font-size: 1.45rem;
+}
+
+.pa-story {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+
+.pa-story .label {
+  color: var(--accent-ink);
+}
+
+.pa-story p {
+  font-size: 0.89rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 860px) {
+  .pa-horizon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pa-doc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pa-capabilities,
+  .pa-methods,
+  .pa-proofs,
+  .pa-docsys,
+  .pa-shot-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pa-route-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pa-hero h1 {
+    font-size: 1.88rem;
+  }
+
+  .pa-h1-tail {
+    display: block;
+  }
+
+  .pa-h1-br {
+    display: inline;
+  }
+}
+
+@media (max-width: 560px) {
+  .pa-horizon {
+    grid-template-columns: 1fr;
+  }
+
+  .pa-toc {
+    gap: 6px;
+  }
+
+  .pa-toc a {
+    padding: 4px 9px;
+    font-size: 0.76rem;
+  }
+
+  .pa-tree {
+    padding: 14px;
+    font-size: 0.64rem;
+  }
+}
+
+@media print {
+  .pa-wide {
+    width: auto;
+    margin: 1rem 0;
+    transform: none;
   }
 }
