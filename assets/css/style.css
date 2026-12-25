@@ -2742,6 +2742,10 @@ tr:last-child td {
   margin: 14px 0 0;
 }
 
+.pa-arch-figure {
+  margin: 0;
+}
+
 .pa-docsys {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);

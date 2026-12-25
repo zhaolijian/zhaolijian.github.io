@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Personal Agent on DeepSeek Harness 架构图</title>
+<desc id="arch-desc">iPhone PWA 经 voice-pwa 连接 LiveKit 与 Seeduplex；微信经 dsh-im 进入 DeepSeek Harness；DSH 插件 dsh-my-follows 和 dsh-personal-agent 通过会话、模型、工具、页面 slot 与 Host 后台任务读写本地 SQLite；macOS 卡片直接读写 day.sqlite。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0f6b60"/></marker>
+  <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8c9993"/></marker>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+    .serif { font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif; }
+    .mono { font-family: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
+  </style>
+</defs>
+<rect x="0" y="0" width="1200" height="800" rx="20" fill="#fbf9f5"/>
+
+<text x="44" y="47" class="serif" font-size="27" font-weight="600" fill="#1a1a18" text-anchor="start">Personal Agent on DeepSeek Harness</text>
+<text x="44" y="75" class="sans" font-size="13.6" font-weight="400" fill="#6f6b62" text-anchor="start">DSH 做宿主，插件承载状态能力；voice-pwa 承载实时语音。两个运行面共享一组本地数据。</text>
+<text x="1156" y="47" class="mono" font-size="10.4" font-weight="600" fill="#0f6b60" text-anchor="end" letter-spacing="0.08em">ARCHITECTURE OVERVIEW</text>
+<text x="44" y="108" class="sans" font-size="13.2" font-weight="700" fill="#0f6b60" text-anchor="start" letter-spacing="0.05em">入口</text>
+<rect x="42" y="122" width="268" height="62" rx="9" fill="#fffdf9" stroke="#cdc5b4" stroke-width="1"/>
+<text x="58" y="149" class="sans" font-size="16" font-weight="600" fill="#1a1a18" text-anchor="start">iPhone PWA</text>
+<text x="58" y="169" class="sans" font-size="11.2" font-weight="400" fill="#6f6b62" text-anchor="start">语音 · Tailscale → WebRTC</text>
+<rect x="328" y="122" width="318" height="62" rx="9" fill="#fffdf9" stroke="#cdc5b4" stroke-width="1"/>
+<text x="344" y="149" class="sans" font-size="16" font-weight="600" fill="#1a1a18" text-anchor="start">微信</text>
+<text x="344" y="169" class="sans" font-size="11.2" font-weight="400" fill="#6f6b62" text-anchor="start">经 dsh-im 进入 personal 会话</text>
+<rect x="658" y="122" width="318" height="62" rx="9" fill="#fffdf9" stroke="#cdc5b4" stroke-width="1"/>
+<text x="674" y="149" class="sans" font-size="16" font-weight="600" fill="#1a1a18" text-anchor="start">DSH 原生页面</text>
+<text x="674" y="169" class="sans" font-size="11.2" font-weight="400" fill="#6f6b62" text-anchor="start">关注 / 日程 / 通话整理</text>
+<rect x="988" y="122" width="170" height="62" rx="9" fill="#fffdf9" stroke="#cdc5b4" stroke-width="1"/>
+<text x="1004" y="149" class="sans" font-size="16" font-weight="600" fill="#1a1a18" text-anchor="start">macOS 卡片</text>
+<text x="1004" y="169" class="sans" font-size="11.2" font-weight="400" fill="#6f6b62" text-anchor="start">直接读写 day.sqlite</text>
+<line x1="176" y1="184" x2="176" y2="222" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="487" y1="184" x2="487" y2="222" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="817" y1="184" x2="817" y2="222" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1073" y1="184" x2="1073" y2="626" stroke="#8c9993" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#arrow-dashed)"/>
+<rect x="42" y="226" width="268" height="358" rx="14" fill="#ffffff" stroke="#cdc5b4" stroke-width="1"/>
+<rect x="328" y="226" width="648" height="358" rx="14" fill="#ffffff" stroke="#cdc5b4" stroke-width="1"/>
+<text x="62" y="257" class="serif" font-size="20" font-weight="600" fill="#1a1a18" text-anchor="start">voice-pwa</text>
+<text x="62" y="279" class="sans" font-size="13" font-weight="400" fill="#6f6b62" text-anchor="start">实时语音运行面</text>
+<text x="62" y="319" class="sans" font-size="14.5" font-weight="600" fill="#0a4f47" text-anchor="start">LiveKit → Seeduplex</text>
+<text x="62" y="341" class="sans" font-size="11.8" font-weight="400" fill="#6f6b62" text-anchor="start">全双工语音 · 实时音频桥</text>
+<line x1="62" y1="359" x2="290" y2="359" stroke="#e3ddd0" stroke-width="1"/>
+<circle cx="67" cy="381.5" r="2.2" fill="#0f6b60"/>
+<text x="78" y="386" class="sans" font-size="12.3" font-weight="400" fill="#3f3f3a" text-anchor="start">12 个会话内工具</text>
+<circle cx="67" cy="410.5" r="2.2" fill="#0f6b60"/>
+<text x="78" y="415" class="sans" font-size="12.3" font-weight="400" fill="#3f3f3a" text-anchor="start">6 共听 + 6 记忆 / 卡片</text>
+<circle cx="67" cy="439.5" r="2.2" fill="#0f6b60"/>
+<text x="78" y="444" class="sans" font-size="12.3" font-weight="400" fill="#3f3f3a" text-anchor="start">本地唤醒 · 暂停并提问</text>
+<circle cx="67" cy="468.5" r="2.2" fill="#0f6b60"/>
+<text x="78" y="473" class="sans" font-size="12.3" font-weight="400" fill="#3f3f3a" text-anchor="start">写 memory.sqlite</text>
+<circle cx="67" cy="497.5" r="2.2" fill="#0f6b60"/>
+<text x="78" y="502" class="sans" font-size="12.3" font-weight="400" fill="#3f3f3a" text-anchor="start">实时音频不代理给 DSH</text>
+<text x="62" y="556" class="sans" font-size="10.7" font-weight="400" fill="#6f6b62" text-anchor="start">独立 Node 服务 · Seeduplex session-local</text>
+<text x="352" y="257" class="serif" font-size="20" font-weight="600" fill="#1a1a18" text-anchor="start">DeepSeek Harness</text>
+<text x="352" y="279" class="sans" font-size="13" font-weight="400" fill="#6f6b62" text-anchor="start">Host · 插件宿主</text>
+<rect x="374" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="418.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">会话</text>
+<rect x="470" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="514.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">模型</text>
+<rect x="566" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="610.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">工具</text>
+<rect x="662" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="706.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">页面 slot</text>
+<rect x="758" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="802.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">后台任务</text>
+<rect x="854" y="294" width="88" height="27" rx="13.5" fill="#fbf9f5" stroke="#e3ddd0"/>
+<text x="898.0" y="312" class="sans" font-size="11.7" font-weight="400" fill="#3f3f3a" text-anchor="middle">插件管理</text>
+<rect x="348" y="338" width="194" height="166" rx="8" fill="#fbf9f5" stroke="#e3ddd0" stroke-width="1"/>
+<text x="362" y="361" class="sans" font-size="10.2" font-weight="600" fill="#6f6b62" text-anchor="start">第三方通道插件</text>
+<text x="362" y="390" class="mono" font-size="13.2" font-weight="700" fill="#0a4f47" text-anchor="start">dsh-im</text>
+<text x="362" y="417" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">微信接入</text>
+<text x="362" y="438" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">一聊天一会话</text>
+<rect x="554" y="338" width="194" height="166" rx="8" fill="#fbf9f5" stroke="#e3ddd0" stroke-width="1"/>
+<text x="568" y="361" class="sans" font-size="10.2" font-weight="600" fill="#6f6b62" text-anchor="start">DSH 插件</text>
+<text x="568" y="390" class="mono" font-size="13.2" font-weight="700" fill="#0a4f47" text-anchor="start">dsh-my-follows</text>
+<text x="568" y="417" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">关注采集 · 摘要</text>
+<text x="568" y="438" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">关注页</text>
+<rect x="760" y="338" width="194" height="166" rx="8" fill="#fbf9f5" stroke="#e3ddd0" stroke-width="1"/>
+<text x="774" y="361" class="sans" font-size="10.2" font-weight="600" fill="#6f6b62" text-anchor="start">DSH 插件</text>
+<text x="774" y="390" class="mono" font-size="13.2" font-weight="700" fill="#0a4f47" text-anchor="start">dsh-personal-agent</text>
+<text x="774" y="417" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">日程 · 简报 · 提醒</text>
+<text x="774" y="438" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">通话整理 · 复盘 worker</text>
+<text x="350" y="524" class="sans" font-size="10.8" font-weight="400" fill="#6f6b62" text-anchor="start">dsh-im 负责接入；dsh-my-follows / dsh-personal-agent 管理状态能力。</text>
+<rect x="348" y="538" width="608" height="30" rx="6" fill="#e8f0ed"/>
+<text x="362" y="558" class="sans" font-size="10.6" font-weight="400" fill="#0a4f47" text-anchor="start">personal preset：9 个白名单工具  ·  Host 内后台任务：提醒 / 转写 / 复盘（读 memory）</text>
+<rect x="42" y="628" width="265" height="112" rx="8" fill="#ffffff" stroke="#e3ddd0" stroke-width="1"/>
+<text x="57" y="660" class="mono" font-size="12.1" font-weight="500" fill="#0a4f47" text-anchor="start">personal-agent/memory.sqlite</text>
+<text x="57" y="690" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">通话 · 复盘 · 共听</text>
+<rect x="325" y="628" width="265" height="112" rx="8" fill="#ffffff" stroke="#e3ddd0" stroke-width="1"/>
+<text x="340" y="660" class="mono" font-size="12.1" font-weight="500" fill="#0a4f47" text-anchor="start">my-follows/pa.sqlite</text>
+<text x="340" y="690" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">关注源 · 摘要 · 要点</text>
+<rect x="608" y="628" width="265" height="112" rx="8" fill="#ffffff" stroke="#e3ddd0" stroke-width="1"/>
+<text x="623" y="660" class="mono" font-size="12.1" font-weight="500" fill="#0a4f47" text-anchor="start">personal-agent/personal.sqlite</text>
+<text x="623" y="690" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">收件箱 · 偏好</text>
+<rect x="891" y="628" width="267" height="112" rx="8" fill="#ffffff" stroke="#e3ddd0" stroke-width="1"/>
+<text x="906" y="660" class="mono" font-size="12.1" font-weight="500" fill="#0a4f47" text-anchor="start">personal-agent/day.sqlite</text>
+<text x="906" y="690" class="sans" font-size="12.0" font-weight="400" fill="#3f3f3a" text-anchor="start">日程 · 提醒</text>
+<line x1="176" y1="584" x2="176" y2="624" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="457" y1="584" x2="457" y2="624" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="740" y1="584" x2="740" y2="624" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="915" y1="584" x2="915" y2="624" stroke="#0f6b60" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1082" y="410" class="sans" font-size="10.2" font-weight="400" fill="#6f6b62" text-anchor="start">直读</text>
+<text x="44" y="779" class="sans" font-size="11.6" font-weight="400" fill="#6f6b62" text-anchor="start">共享本地数据：SQLite 做唯一事实源；DSH 管状态与能力，voice-pwa 管实时语音。</text>
+<text x="1156" y="779" class="mono" font-size="10.4" font-weight="400" fill="#6f6b62" text-anchor="end">2026.12</text>
+</svg>

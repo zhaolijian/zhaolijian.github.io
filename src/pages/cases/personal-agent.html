@@ -172,6 +172,14 @@
 
       <h2 id="architecture">系统架构：DSH 做宿主，能力按插件边界生长</h2>
       <p>「一切皆插件」是这个项目的架构方向：不是把代码拆小，而是让每项能力有清晰的装载、授权、组合和替换边界。目前切出的三层是：DSH 负责会话、模型、工具、页面与 Host 内后台任务；关注与 Personal Agent 以两个独立插件交付；实时语音因为要长期持有 WebRTC 连接与音频状态，放在独立的 <code>voice-pwa</code> 运行面。下一步，是把单个能力也收进统一的插件契约。</p>
+      <div class="pa-wide">
+        <figure class="figure pa-arch-figure">
+          <div class="figure-scroll" tabindex="0" role="group" aria-label="Personal Agent on DeepSeek Harness 架构图，可横向滚动查看">
+            <img src="/assets/img/pa-architecture.svg" width="1200" height="800" loading="lazy" alt="Personal Agent on DeepSeek Harness 架构图：iPhone PWA 经 voice-pwa 连接 LiveKit 与 Seeduplex；微信经 dsh-im 进入 DeepSeek Harness；dsh-my-follows 与 dsh-personal-agent 通过会话、模型、工具、页面 slot 与 Host 后台任务读写本地 SQLite；macOS 卡片直接读写 day.sqlite">
+          </div>
+          <figcaption>架构总览：DeepSeek Harness 是插件宿主，<code>dsh-my-follows</code> 与 <code>dsh-personal-agent</code> 在其内运行；iPhone 语音走独立 <code>voice-pwa</code>，两个运行面共享本地 SQLite，macOS 卡片直接读写 <code>day.sqlite</code>。窄屏可在图内左右滑动。 <a href="/assets/img/pa-architecture.svg" target="_blank" rel="noopener">打开原图</a></figcaption>
+        </figure>
+      </div>
       <div class="diagram">
         <p class="diagram-title">两个运行面 · 一组本地数据</p>
         <div class="pa-lanes">
