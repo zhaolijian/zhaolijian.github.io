@@ -49,7 +49,7 @@ PAGES = [
         out="index.html",
         nav="home",
         title=f"{SITE_NAME}｜源引 GEO 与 Personal Agent",
-        desc="两个独立完成的 AI 产品案例：源引 GEO 用诊断、策略、文章 Agent 与双端回测，帮中小企业让品牌被 AI 引用；Personal Agent 以语音、本地记忆与可插拔能力，探索个人助手的下一个入口。",
+        desc="两个独立完成的 AI 产品案例：源引 GEO 用诊断、策略、文章 Agent 与双端回测，帮中小企业让品牌被 AI 引用；Personal Agent 以手机 PWA 首页、本地记忆与可插拔能力，把对话、通话与主动提醒收进一个本地优先的个人助手。",
     ),
     dict(
         out="cases/geo.html",
@@ -62,7 +62,7 @@ PAGES = [
         out="cases/personal-agent.html",
         nav="personal-agent",
         title="Personal Agent：把个人助手做成下一个入口｜AI 产品作品集",
-        desc="Personal Agent：从第一性原理出发的本地优先个人 Agent。语音优先、插件化能力、本地记忆，以及用 DeepSeek Harness 与规范驱动开发把产品做出来的全过程。",
+        desc="Personal Agent：从第一性原理出发的本地优先个人 Agent。手机 PWA 对话首页、本机语音输入、语音通话、主动通知与本地记忆，以及用 DeepSeek Harness 与规范驱动开发把产品做出来的全过程。",
         brand_tag="Personal Agent",
     ),
 ]

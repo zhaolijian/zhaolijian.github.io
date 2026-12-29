@@ -2,7 +2,7 @@
   <div class="wrap">
     <p class="eyebrow">AI 产品经理 · 0→1 产品设计与实现</p>
     <h1>把 AI 能力，做成<em>可验证的产品</em>。</h1>
-    <p class="lede">从企业服务到个人 Agent：源引 GEO 帮<span class="nowrap">中小企业</span>让品牌在 AI 答案里「<span class="nowrap">可被引用</span>」；Personal Agent 以<span class="nowrap">语音</span>、本地记忆与<span class="nowrap">可插拔能力</span>，探索个人助手的<span class="nowrap">下一个入口</span>。</p>
+    <p class="lede">从企业服务到个人 Agent：源引 GEO 帮<span class="nowrap">中小企业</span>让品牌在 AI 答案里「<span class="nowrap">可被引用</span>」；Personal Agent 把<span class="nowrap">对话、通话与主动提醒</span>收进一个本地优先的<span class="nowrap">手机 PWA 首页</span>。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">看两个项目 ↓</a>
     </div>
@@ -55,20 +55,19 @@
             <span class="status work-card-status">迭代中</span>
           </div>
           <h3><span class="work-card-title-prefix">Personal Agent：</span>把个人助手做成下一个入口</h3>
-          <p class="work-card-summary">一个已经跑在真实 Mac、微信与 iPhone 上的本地优先 Personal Agent。手机只留一个「拨通」，语音接管交互，管理回到 DSH。</p>
+          <p class="work-card-summary">一个跑在真实 Mac 与 iPhone 上的本地优先 Personal Agent。手机首页就是对话入口：文字、本机语音输入与一键通话；提醒、简报与关注要点会主动送达。</p>
           <ul class="work-card-points">
-            <li><b>入口</b><span>终局只保留 iPhone PWA；微信是当前过渡，DSH 页面与 macOS 卡片是管理／辅助面。</span></li>
-            <li><b>能力</b><span>我的关注、日程提醒、语音通话、播客共听，共用一组本地数据。</span></li>
-            <li><b>架构</b><span>DSH 做宿主：两个插件 + 独立实时语音运行面；权限白名单与记忆边界可验证。</span></li>
+            <li><b>入口</b><span>手机只保留 Personal Agent PWA 首页；DSH 页面与 macOS 卡片是管理／辅助面，本部署已停用微信入口（旧会话保留）。</span></li>
+            <li><b>能力</b><span>我的关注、日程提醒、每日简报、语音通话、播客共听，共用一组本地数据；提醒、简报与关注要点写入 PWA 通知收件箱并经 Web Push 送达。</span></li>
+            <li><b>架构</b><span>DSH 做宿主：关注与 Personal Agent 两个插件 + 独立 voice-pwa 服务；9 个白名单工具，权限与记忆边界可验证。</span></li>
           </ul>
           <div class="work-card-cta">
             <a class="btn btn-primary" href="/cases/personal-agent.html">读 Personal Agent 完整案例 <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="work-card-media work-card-media-pa" role="group" aria-label="Personal Agent 的 iPhone 界面">
-          <img src="/assets/img/pa-voice-home.webp" alt="Personal Agent 的 iPhone 语音优先首页：只保留品牌、在线状态和一个拨通按钮" width="696" height="1532" loading="lazy">
-          <img src="/assets/img/pa-voice-in-call.webp" alt="Personal Agent 的 iPhone 通话中界面：波形、通话中状态与挂断按钮" width="696" height="1532" loading="lazy">
-          <img src="/assets/img/pa-voice-task-card.webp" alt="Personal Agent 的按需任务卡片设计原型（合成任务数据）：一张列出三项日程的悬浮卡" width="425" height="900" loading="lazy">
+        <div class="work-card-media work-card-media-pa" role="group" aria-label="Personal Agent 的 iPhone 对话首页与语音输入界面">
+          <img src="/assets/img/pa-chat-home.webp" alt="Personal Agent 的 iPhone 对话首页（合成演示数据）：顶部在线状态与右上角通话图标，时间线展示每日简报、对话气泡与提醒通知卡，底部是文字输入、语音输入与发送" width="696" height="1507" loading="lazy">
+          <img src="/assets/img/pa-chat-voice.webp" alt="Personal Agent 的 iPhone 语音输入浮层（合成演示数据）：界面显示「取消」「松开发送」「滑到这里 转文字」，输入框显示「正在听…」" width="696" height="1507" loading="lazy">
         </div>
       </article>
     </div>
